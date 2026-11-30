@@ -53,3 +53,10 @@ Home, Live demo, Dealerships, Solutions, How we work, About, Contact, Blog (7 ar
 ## Safety and cost controls
 
 API keys stay on the server. Messages are length-capped; demo calls end after 10 minutes; the phone line ends after 30 turns or 3 silences; replies are short. Agents never quote AIfy prices, never invent clients or results, and say they're AI. Each visitor message is one to three API calls; check Anthropic's current pricing and keep the spend limit on.
+
+## SEO upkeep
+
+- After adding or editing a page, run `python3 scripts/sitemap.py`. It rebuilds `public/sitemap.xml` with each page's real last-edit date from git and fails if a canonical tag doesn't match its sitemap URL.
+- Add new pages to `public/llms.txt` too.
+- URL forms: pages have no trailing slash (`/about`), blog paths do (`/blog/what-is-geo/`). `netlify/edge-functions/canonical-url.js` 301-redirects the other forms (`/about/`, `/about.html`, `/blog/x`, `.../index.html`).
+- `/case-studies` is hidden (noindex, not linked) until real, client-approved case studies exist. Template: `content/case-studies/TEMPLATE.md`.
