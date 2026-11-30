@@ -19,15 +19,20 @@ export function canonicalPath(p) {
 }
 
 export default async (request) => {
-  if (request.method !== "GET" && request.method !== "HEAD") return;
-  const url = new URL(request.url);
-  const target = canonicalPath(url.pathname);
-  if (!target || target === url.pathname) return;
-  url.pathname = target;
-  return Response.redirect(url.toString(), 301);
+  try {
+    if (request.method !== "GET" && request.method !== "HEAD") return;
+    const url = new URL(request.url);
+    const target = canonicalPath(url.pathname);
+    if (!target || target === url.pathname) return;
+    url.pathname = target;
+    return Response.redirect(url.toString(), 301);
+  } catch {
+    return; // never block a page because of this function
+  }
 };
 
 export const config = {
   path: "/*",
   excludedPath: ["/assets/*", "/agent/*", "/api/*", "/.netlify/*", "/__forms.html"],
+  onError: "bypass",
 };
