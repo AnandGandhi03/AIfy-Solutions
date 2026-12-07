@@ -1,0 +1,70 @@
+name: Instagram posts
+
+# Publishes due posts from social/queue.json to @aifysolutions (see social/README.md).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "41 17 * * 1" # Mondays: extend the Instagram token
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be published"
+        type: boolean
+        default: false
+  pull_request:
+    paths: ["social/**", "scripts/social/**", "public/social/**"]
+
+concurrency:
+  group: instagram-posts-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/social/publish.test.mjs
+      - name: Every queued image or video file exists
+        run: |
+          node -e '
+            const q = require("./social/queue.json"), fs = require("fs");
+            const urls = q.flatMap((i) => [i.image, i.video, ...(i.images ?? [])]).filter(Boolean);
+            const missing = urls.map((u) => u.replace("https://aify.solutions/", "public/")).filter((f) => !fs.existsSync(f));
+            if (missing.length) { console.log("Missing files: " + missing.join(", ")); process.exit(1); }
+            console.log(urls.length + " media files found");'
+  publish:
+    if: ${{ github.event_name != 'pull_request' && github.event.schedule != '41 17 * * 1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/social/publish.mjs
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+  refresh-token:
+    if: ${{ github.event.schedule == '41 17 * * 1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/social/refresh-token.mjs
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
