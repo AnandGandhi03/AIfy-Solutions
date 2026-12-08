@@ -9,7 +9,7 @@ const expect = (v) => ({
   rejects: { toThrow: (msg) => assert.rejects(v, (e) => e.message.includes(msg)) },
 });
 import { readFileSync } from 'node:fs';
-import { check, plan, client, LATE_LIMIT_MS } from './publish.mjs';
+import { check, plan, client, findInstagramId, LATE_LIMIT_MS } from './publish.mjs';
 
 const queue = JSON.parse(readFileSync(new URL('../../social/queue.json', import.meta.url), 'utf8'));
 const reel = { id: 'r', at: '2026-11-17T19:30:00-08:00', type: 'reel', video: 'https://aify.solutions/a.mp4', caption: 'Meet Ify.\n\nmore' };
@@ -96,5 +96,16 @@ describe('client', () => {
     expect(await ig.me()).toEqual({ user_id: '178', username: 'crowwlife' });
     expect(await ig.recentCaptions()).toEqual(['hello\nmore']);
     expect(calls).toEqual(['graph.facebook.com/178', 'graph.facebook.com/178/media']);
+  });
+});
+
+describe('findInstagramId', () => {
+  it('returns the Instagram account linked to the token\'s Page', async () => {
+    const fetchImpl = async () => ({ json: async () => ({ data: [{ name: 'AIfy' }, { name: 'AIfy', instagram_business_account: { id: '178', username: 'aifysolutions' } }] }) });
+    expect(await findInstagramId('EAAx', '', fetchImpl)).toBe('178');
+  });
+  it('explains when no Page has Instagram linked', async () => {
+    const fetchImpl = async () => ({ json: async () => ({ data: [{ name: 'AIfy' }] }) });
+    await expect(findInstagramId('EAAx', '', fetchImpl)).rejects.toThrow('no Facebook Page');
   });
 });
