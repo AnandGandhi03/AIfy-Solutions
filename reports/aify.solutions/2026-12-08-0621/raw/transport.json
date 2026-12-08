@@ -1,0 +1,143 @@
+{
+ "ok": true,
+ "code": 0,
+ "stderr": "",
+ "data": {
+  "url": "https://aify.solutions/",
+  "host": "aify.solutions",
+  "tls": {
+   "host": "aify.solutions",
+   "port": 443,
+   "connected_ip": "75.2.60.5",
+   "verified": true,
+   "verify_error": null,
+   "verify_code": null,
+   "certificate_read": true,
+   "subject": {
+    "common_name": "aify.solutions",
+    "organization": null
+   },
+   "issuer": {
+    "common_name": "YE2",
+    "organization": "Let's Encrypt"
+   },
+   "not_before": "2026-10-21T17:03:47Z",
+   "not_after": "2027-01-19T17:03:46Z",
+   "days_until_expiry": 42,
+   "expired": false,
+   "not_yet_valid": false,
+   "san": [
+    "aify.solutions",
+    "www.aify.solutions"
+   ],
+   "san_count": 2,
+   "covers_host": true,
+   "sibling_host": "www.aify.solutions",
+   "covers_sibling": true,
+   "protocol": "TLSv1.3",
+   "cipher": "TLS_AES_128_GCM_SHA256",
+   "cipher_bits": 128
+  },
+  "headers": {
+   "url": "https://aify.solutions/",
+   "status": 200,
+   "https": true,
+   "hsts": {
+    "present": true,
+    "value": "max-age=31536000",
+    "max_age": 31536000,
+    "include_subdomains": false,
+    "preload": false,
+    "meets_preload_requirements": false,
+    "preload_gaps": [
+     "includeSubDomains is missing.",
+     "The preload directive is missing."
+    ],
+    "preload_scope_note": "Covers the header directives, the certificate and the same-host HTTP redirect when those sections ran. Not checked: that every subdomain serves HTTPS, and that this host is the registrable domain the preload list requires.",
+    "issues": [
+     "includeSubDomains is not set."
+    ]
+   },
+   "csp": {
+    "present": false,
+    "report_only": false,
+    "policies": 0,
+    "issues": [
+     "Content-Security-Policy was not sent."
+    ]
+   },
+   "x_content_type_options": {
+    "present": true,
+    "value": "nosniff",
+    "ok": true
+   },
+   "framing": {
+    "x_frame_options": "SAMEORIGIN",
+    "frame_ancestors": false,
+    "ok": true
+   },
+   "referrer_policy": {
+    "present": true,
+    "value": "strict-origin-when-cross-origin",
+    "ok": true
+   },
+   "permissions_policy": {
+    "present": true,
+    "feature_policy_present": false
+   },
+   "cookies": []
+  },
+  "redirects": {
+   "http_to_https": {
+    "checked_url": "http://aify.solutions/",
+    "redirects_to_https": true,
+    "one_hop": true,
+    "first_hop_status": 301,
+    "first_hop_target": "https://aify.solutions/",
+    "first_hop_same_host": true,
+    "permanent": true,
+    "hops": 1,
+    "final_url": "https://aify.solutions/",
+    "error": null
+   },
+   "www": {
+    "host": "aify.solutions",
+    "sibling_host": "www.aify.solutions",
+    "host_final_url": "https://aify.solutions/",
+    "sibling_final_url": "https://aify.solutions/",
+    "sibling_resolves": true,
+    "sibling_tls_error": false,
+    "same_final_url": true,
+    "error": null
+   }
+  },
+  "findings": [
+   {
+    "id": "hsts-weak",
+    "severity": "Low",
+    "message": "The Strict-Transport-Security header is weak.",
+    "evidence": {
+     "value": "max-age=31536000",
+     "issues": [
+      "includeSubDomains is not set."
+     ]
+    }
+   },
+   {
+    "id": "csp-missing",
+    "severity": "Low",
+    "message": "No Content-Security-Policy header is sent.",
+    "evidence": {}
+   }
+  ],
+  "summary": {
+   "Critical": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 2,
+   "Info": 0,
+   "total": 2
+  }
+ },
+ "seconds": 1.1
+}

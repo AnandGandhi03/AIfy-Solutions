@@ -1,0 +1,108 @@
+{
+ "ok": true,
+ "code": 0,
+ "stderr": "",
+ "data": {
+  "url": "https://aify.solutions/privacy",
+  "source": "url",
+  "status_code": 200,
+  "headers_available": true,
+  "facts": {
+   "title": "Privacy policy | AIfy",
+   "title_length": 21,
+   "title_count": 1,
+   "meta_description": "How AIfy Solutions collects, uses and protects personal information, including our AI agent, live demo, demo phone line and requested AI calls.",
+   "meta_description_length": 143,
+   "h1": [
+    "Privacy policy"
+   ],
+   "h1_count": 1,
+   "heading_level_skips": 0,
+   "template_heading_level_skips": 0,
+   "canonical": "https://aify.solutions/privacy",
+   "canonical_status": "self",
+   "canonical_note": null,
+   "meta_robots": null,
+   "x_robots_tag": null,
+   "x_robots_other_agents": [],
+   "hreflang_count": 0,
+   "lang": "en",
+   "has_doctype": true,
+   "meta_charset": "utf-8",
+   "header_charset": "utf-8",
+   "has_viewport": true,
+   "images": {
+    "total": 2,
+    "missing_alt": 0,
+    "empty_alt": 1,
+    "missing_dimensions": 0,
+    "first_image_lazy": false
+   },
+   "links": {
+    "total": 36,
+    "without_text": 0,
+    "generic_anchor": 0,
+    "http_on_https": 0
+   },
+   "mixed_content": 0,
+   "url": {
+    "length": 30,
+    "query_params": []
+   },
+   "html_bytes": 20654,
+   "dom": {
+    "nodes": 219,
+    "max_depth": 11,
+    "max_children": 27,
+    "widest_element": "div"
+   },
+   "open_graph": {
+    "og:type": "website",
+    "og:site_name": "AIfy Solutions",
+    "og:title": "Privacy policy | AIfy",
+    "og:description": "How AIfy Solutions collects, uses and protects personal information, including our AI agent, live demo, demo phone line and requested AI calls.",
+    "og:url": "https://aify.solutions/privacy",
+    "og:image": "https://aify.solutions/assets/aify-og.png"
+   },
+   "jsonld_blocks": 1,
+   "jsonld_invalid": 0,
+   "word_count": 1039,
+   "words_measured": true,
+   "title_relevance": 1.0,
+   "description_relevance": 0.87
+  },
+  "findings": [
+   {
+    "id": "title-too-short",
+    "severity": "Medium",
+    "message": "The title is shorter than 30 characters. A very short title rarely describes the page well enough to earn a click. This is a heuristic, not a search engine rule.",
+    "evidence": "21 characters: Privacy policy | AIfy"
+   }
+  ],
+  "not_checked": [],
+  "thresholds": {
+   "title_min_chars": 30,
+   "title_max_chars": 60,
+   "meta_description_min_chars": 120,
+   "meta_description_max_chars": 160,
+   "url_max_chars": 100,
+   "html_max_bytes": 2000000,
+   "thin_content_min_words": 200,
+   "dom_max_depth": 32,
+   "dom_max_children": 60,
+   "title_relevance_min": 0.3,
+   "description_relevance_min": 0.2,
+   "relevance_min_words": 50,
+   "evidence_max_chars": 200
+  },
+  "summary": {
+   "Critical": 0,
+   "High": 0,
+   "Medium": 1,
+   "Low": 0,
+   "total": 1,
+   "checks_run": 47
+  }
+ },
+ "seconds": 0.8
+}
