@@ -157,6 +157,8 @@ async function main() {
   const ig = client({ token, userId, version });
   const me = await ig.me();
   const { due, late, done } = plan(queue, now, await ig.recentCaptions());
+  const next = queue.filter((i) => !i.paused && Date.parse(i.at) > now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+  console.log(`::notice title=Instagram::Connected to @${me.username}. ${due.length} due now${next ? `; next: ${next.id} at ${next.at}` : ''}.`);
   for (const item of done) console.log(`already on @${me.username}: ${item.id}`);
   for (const item of late) console.log(`::warning title=Instagram post skipped::${item.id} was due ${item.at}, over 6 h ago. Post it by hand or move its time.`);
   let failed = 0;
