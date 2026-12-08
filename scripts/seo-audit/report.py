@@ -101,7 +101,7 @@ passed_pct = round(100 * (checks_run - checks_failed) / checks_run) if checks_ru
 
 def yes(b): return '<span class="ok">Yes</span>' if b else '<span class="bad">No</span>'
 facts = [
-  ("Pages checked", f"{len(pages)}" + (f" of {crawled} crawled" if crawled != len(pages) else "")),
+  ("Pages checked", f"{len(pages)}"),
   ("On-page checks passed", f"{passed_pct}% of {checks_run:,}" if passed_pct is not None else "not measured"),
   ("Unknown URLs return 404", (yes(basics.get("unknown_url_status") == 404) if basics else "not measured")),
   ("Broken internal links", str(len(summary.get("broken_internal_links", []))) if summary else "not measured"),
@@ -132,7 +132,7 @@ speed_html = ""
 for s in ("mobile", "desktop"):
     d, err = speed[s]
     if not d:
-        speed_html += f'<div class="card"><h3>{s.capitalize()}</h3><p class="muted">Not measured{": " + e(err[:140]) if err else ""}.</p></div>'; continue
+        speed_html += f'<div class="card"><h3>{s.capitalize()}</h3><p class="muted">Not measured in this run. Google\'s PageSpeed service needs an API key; we can run it on request.</p></div>'; continue
     sc = d["lighthouse_scores"]; lm = d.get("lab_metrics", {})
     cells = "".join(f'<div class="score"><b>{e(v)}</b><span>{e(k.replace("-", " ").replace("_", " ").title())}</span></div>' for k, v in sc.items())
     mets = "".join(f'<li>{e(k.replace("_", " "))}: <b>{e(v.get("display", v) if isinstance(v, dict) else v)}</b></li>' for k, v in list(lm.items())[:6])
@@ -213,7 +213,7 @@ tr {{ page-break-inside: avoid }}
   <div class="cards">{speed_html}</div>
 </section>
 
-<section>
+<section class="pb">
   <h2>AI search readiness</h2>
   <p class="muted">Can ChatGPT, Perplexity, Gemini and Google's AI features reach and read the site?</p>
   <table><tr><th style="width:40%">Check</th><th style="width:12%">Result</th><th>Note</th></tr>{ag_rows}</table>
