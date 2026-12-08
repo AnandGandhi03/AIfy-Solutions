@@ -1,0 +1,61 @@
+name: SEO audit
+
+# Runs claude-seo's checks on a live site and saves the raw results and a
+# report to the seo-reports branch. Start it from Actions → SEO audit.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Site to audit, e.g. https://aify.solutions"
+        required: true
+        default: "https://aify.solutions"
+      max_pages:
+        description: "Most pages to crawl"
+        default: "40"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-audit
+  cancel-in-progress: false
+
+env:
+  CLAUDE_SEO_TAG: v2.7.1
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install claude-seo (pinned)
+        run: |
+          git clone --depth 1 --branch "$CLAUDE_SEO_TAG" https://github.com/AgriciDaniel/claude-seo.git /tmp/claude-seo
+          bash /tmp/claude-seo/install.sh
+      - name: Run checks
+        env:
+          URL: ${{ inputs.url }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+        run: |
+          DOMAIN=$(python3 -c "import sys,urllib.parse;print(urllib.parse.urlparse(sys.argv[1]).hostname)" "$URL")
+          OUT="reports/$DOMAIN/$(date -u +%Y-%m-%d-%H%M)"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          python3 scripts/seo-audit/collect.py "$URL" "$OUT/raw" --max-pages "$MAX_PAGES"
+      - name: Build report
+        run: |
+          ~/.claude/skills/seo/.venv/bin/python scripts/seo-audit/report.py "$OUT"
+      - name: Save to the seo-reports branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv reports /tmp/reports
+          git fetch origin seo-reports --depth 1 && git checkout seo-reports || git checkout --orphan seo-reports
+          git rm -rfq . 2>/dev/null || true
+          git checkout origin/seo-reports -- . 2>/dev/null || true
+          cp -r /tmp/reports .
+          git add reports && git commit -qm "SEO audit: $OUT" && git push -q origin seo-reports
+          echo "Saved $OUT on the seo-reports branch" >> "$GITHUB_STEP_SUMMARY"
