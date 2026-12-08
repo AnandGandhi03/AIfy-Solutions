@@ -11,7 +11,7 @@ on:
         default: "https://aify.solutions"
       max_pages:
         description: "Most pages to crawl"
-        default: "40"
+        default: "60"
 
 permissions:
   contents: write
@@ -40,6 +40,7 @@ jobs:
         env:
           URL: ${{ inputs.url }}
           MAX_PAGES: ${{ inputs.max_pages }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: |
           DOMAIN=$(python3 -c "import sys,urllib.parse;print(urllib.parse.urlparse(sys.argv[1]).hostname)" "$URL")
           OUT="reports/$DOMAIN/$(date -u +%Y-%m-%d-%H%M)"
