@@ -57,6 +57,16 @@ export function plan(queue, now, recentCaptions = []) {
   return { due, late, done };
 }
 
+export async function findInstagramId(token, version = '', fetchImpl = fetch) {
+  const base = `https://graph.facebook.com${version ? `/${version}` : ''}`;
+  const res = await fetchImpl(`${base}/me/accounts?fields=name,instagram_business_account{id,username}&access_token=${encodeURIComponent(token)}`);
+  const json = await res.json().catch(() => ({}));
+  if (json.error) throw new Error(`GET /me/accounts: ${json.error.message}`);
+  const ig = (json.data ?? []).map((p) => p.instagram_business_account).filter(Boolean);
+  if (!ig.length) throw new Error('This token can see no Facebook Page with an Instagram account linked. Link @aifysolutions to the Page and give the token pages_show_list and instagram_basic, or use an Instagram-login token (starts with IGAA).');
+  return ig[0].id;
+}
+
 export function client({ token, userId = '', version = '', fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   // Instagram Login tokens use graph.instagram.com and /me. Unified login (system-user)
   // tokens use graph.facebook.com with the Instagram account's ID.
@@ -129,14 +139,22 @@ async function main() {
   const queue = JSON.parse(await readFile(new URL('../../social/queue.json', import.meta.url), 'utf8'));
   const problems = queue.flatMap(check);
   if (problems.length) { for (const p of problems) console.log(`::error title=social/queue.json::${p}`); process.exit(1); }
-  const token = process.env.IG_ACCESS_TOKEN;
+  const token = (process.env.IG_ACCESS_TOKEN ?? '').trim().replace(/^["']|["']$/g, '');
   const now = process.env.NOW ? Date.parse(process.env.NOW) : Date.now();
   if (!token) {
     const pending = plan(queue, now).due.length;
     console.log(`::notice title=Instagram::IG_ACCESS_TOKEN isn't set, so nothing is published (${pending} post(s) due).`);
     return;
   }
-  const ig = client({ token, userId: process.env.IG_USER_ID ?? '', version: process.env.IG_GRAPH_VERSION ?? '' });
+  const version = process.env.IG_GRAPH_VERSION ?? '';
+  let userId = (process.env.IG_USER_ID ?? '').trim();
+  // Facebook-login / system-user tokens start with "EAA" and only work on graph.facebook.com
+  // with the Instagram account's ID. Find that ID from the token's Pages if it isn't set.
+  if (!userId && token.startsWith('EAA')) {
+    userId = await findInstagramId(token, version);
+    console.log(`Facebook-style token: using Instagram account ${userId}. Set IG_USER_ID to skip this lookup.`);
+  }
+  const ig = client({ token, userId, version });
   const me = await ig.me();
   const { due, late, done } = plan(queue, now, await ig.recentCaptions());
   for (const item of done) console.log(`already on @${me.username}: ${item.id}`);
