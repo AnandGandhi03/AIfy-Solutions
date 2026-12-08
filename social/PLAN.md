@@ -1,0 +1,32 @@
+# AIfy Instagram plan
+
+Account: @aifysolutions. Sells: custom AI receptionists, workflow automation, GEO/AEO, websites, analytics and local SEO to local businesses (clinics, dealerships, trades, salons, restaurants, professional services) in Surrey, BC and across Canada.
+Themes: never miss a call · fill the calendar · get found (Google + AI search) · know your numbers.
+Cadence (owner's choice): 3 posts a week. Business audience: post 8:00 AM Pacific.
+Publishing: GitHub queue in AnandGandhi03/aify-solutions (social/queue.json). Merging a PR = approval.
+Video rule: show sample frames before rendering any reel.
+
+## Week of Dec 7
+TUE 5:30 PM  IMAGE     OFFER  Meet Ify (moved from Mon, token not set)
+WED 12:00    CAROUSEL  TEACH  3 jobs to hand to AI first
+FRI 12:00    IMAGE     TEACH  Is AI recommending you? (AI visibility check)
+
+## Week of Dec 14
+MON 8:00 AM  REEL      PROOF    #6 The Receipt      We ran 1,222 SEO checks on our own website (99% passed, what it still found)
+WED 8:00 AM  CAROUSEL  TEACH    #11 Numbered w/ fav 5 things AI checks before it recommends a local business (#4: AI crawlers blocked)
+FRI 8:00 AM  REEL      OPINION  #2 Negative Command Stop sending missed calls to voicemail. Text them back.
+
+STORIES: not queued (API can't post stories). Owner posts manually or skip.
+ENGAGE: needs the owner's list of 10 accounts (5 reach, 3 peers, 2 buyers).
+# Posted / queued
+- 2026-12 week 1: Meet Ify; 3 jobs carousel (missed-call text back, reminders, review requests); AI visibility
+- 2026-12 week 2: SEO receipt reel; 5 AI checks carousel; voicemail opinion reel
+- Existing grid (before Dec): lead intake reel, HVAC after-hours reel, dealership missed calls carousel, Ify "Done!" reel, presenter intro reel, 4 old-brand posts (to archive)
+
+## Rules for whoever makes next week's posts
+- Same look: white/black/signal blue #1F5BFF, Geist, AIfy logo. End cards: logo, "AIfy Solutions", aify.solutions, info@aify.solutions (no button-style CTA in video).
+- No invented stats, testimonials or client results. Use AIfy's own real events and numbers only.
+- No em dashes. Three hashtags. First caption line must be unique (the publisher uses it to avoid double posts).
+- AIfy is a "company", never an "agency". Keep the founder's name off posts.
+- Rotate themes; don't repeat a topic from the last two weeks (see log above).
+- Images: JPEG 1080x1350 (carousels/images), reels MP4 1080x1920 H.264 + AAC, under 15 MB, in public/social/<yyyy-mm>/.
