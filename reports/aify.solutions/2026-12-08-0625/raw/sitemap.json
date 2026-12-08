@@ -1,0 +1,136 @@
+{
+ "ok": true,
+ "code": 0,
+ "stderr": "",
+ "data": {
+  "target": "https://aify.solutions",
+  "robots_url": "https://aify.solutions/robots.txt",
+  "declared": [
+   {
+    "url": "https://aify.solutions/sitemap.xml",
+    "query_redacted": false
+   }
+  ],
+  "found": [
+   {
+    "url": "https://aify.solutions/sitemap.xml",
+    "query_redacted": false,
+    "source": "robots.txt",
+    "status_code": 200,
+    "kind": "urlset",
+    "valid": true,
+    "error": null
+   }
+  ],
+  "checked": [
+   {
+    "url": "https://aify.solutions/sitemap.xml",
+    "query_redacted": false,
+    "source": "robots.txt",
+    "status_code": 200,
+    "kind": "urlset",
+    "valid": true,
+    "error": null
+   },
+   {
+    "url": "https://aify.solutions/sitemap_index.xml",
+    "query_redacted": false,
+    "source": "common_path",
+    "status_code": 404,
+    "kind": null,
+    "valid": false,
+    "error": "HTTP 404"
+   },
+   {
+    "url": "https://aify.solutions/sitemap-index.xml",
+    "query_redacted": false,
+    "source": "common_path",
+    "status_code": 404,
+    "kind": null,
+    "valid": false,
+    "error": "HTTP 404"
+   },
+   {
+    "url": "https://aify.solutions/wp-sitemap.xml",
+    "query_redacted": false,
+    "source": "common_path",
+    "status_code": 404,
+    "kind": null,
+    "valid": false,
+    "error": "HTTP 404"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "expanded": {
+   "files": [
+    {
+     "url": "https://aify.solutions/sitemap.xml",
+     "query_redacted": false,
+     "source": "robots.txt",
+     "status_code": 200,
+     "kind": "urlset",
+     "valid": true,
+     "error": null,
+     "gzip": false,
+     "bytes": 2499,
+     "decompressed_bytes": null,
+     "url_count": 26,
+     "child_count": 0,
+     "invalid_loc_count": 0,
+     "duplicate_count": 0,
+     "lastmod_count": 26,
+     "lastmod_invalid_count": 0,
+     "lastmod_oldest": "2026-12-07",
+     "lastmod_newest": "2026-12-07",
+     "lastmod_most_common": "2026-12-07",
+     "lastmod_identical_share": 1.0,
+     "cross_host_url_count": 0,
+     "cross_host_url_examples": [],
+     "redacted_url_count": 0,
+     "redacted_url_examples": [],
+     "findings": [],
+     "sample_urls": [
+      "https://aify.solutions/",
+      "https://aify.solutions/about",
+      "https://aify.solutions/ai-receptionist",
+      "https://aify.solutions/ai-receptionist-surrey",
+      "https://aify.solutions/ai-visibility",
+      "https://aify.solutions/contact",
+      "https://aify.solutions/dealerships",
+      "https://aify.solutions/demo",
+      "https://aify.solutions/geo-aeo-local-seo",
+      "https://aify.solutions/how-we-work",
+      "https://aify.solutions/local-seo-surrey",
+      "https://aify.solutions/solutions",
+      "https://aify.solutions/trust",
+      "https://aify.solutions/use-cases",
+      "https://aify.solutions/websites-and-analytics",
+      "https://aify.solutions/workflow-automation",
+      "https://aify.solutions/privacy",
+      "https://aify.solutions/terms",
+      "https://aify.solutions/blog/",
+      "https://aify.solutions/blog/ai-agent-script-framework/"
+     ]
+    }
+   ],
+   "totals": {
+    "sitemap_files": 1,
+    "total_urls": 26,
+    "unique_urls": 26,
+    "duplicates_within_files": 0,
+    "duplicates_across_files": 0,
+    "invalid_locs": 0
+   },
+   "children": {
+    "limit": 50,
+    "listed": 0,
+    "fetched": 0,
+    "skipped": 0
+   },
+   "truncated": false,
+   "sample_size": 20
+  }
+ },
+ "seconds": 1.1
+}

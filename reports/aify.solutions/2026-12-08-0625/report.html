@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SEO and AI search audit: aify.solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm; @bottom-left { content: "AIfy Solutions · aify.solutions · info@aify.solutions"; font: 8pt Geist, sans-serif; color: #5C5C5C } @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Geist, sans-serif; color: #5C5C5C } }
+@page :first { @bottom-left { content: none } @bottom-right { content: none } }
+body { font-family: Geist, sans-serif; color: #0A0A0A; font-size: 10pt; line-height: 1.45; margin: 0 }
+h1 { font-size: 34pt; line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; margin: 0 }
+h2 { font-size: 17pt; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 8pt; page-break-after: avoid }
+h3 { font-size: 11.5pt; margin: 0 0 6pt }
+.cover { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always }
+.logo svg { height: 34pt; width: auto }
+.kick, .lbl { font-family: 'Geist Mono', monospace; font-size: 8.5pt; color: #5C5C5C; text-transform: uppercase; letter-spacing: .04em }
+.muted { color: #5C5C5C }
+section { margin: 0 0 18pt }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt }
+.facts div { display: flex; justify-content: space-between; border-bottom: 1px solid #E4E4E1; padding: 5pt 0 }
+.ok { color: #137333; font-weight: 600 } .bad { color: #B3261E; font-weight: 600 }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt }
+th { text-align: left; font-weight: 500; color: #5C5C5C; border-bottom: 1px solid #0A0A0A; padding: 4pt 6pt 4pt 0 }
+td { vertical-align: top; border-bottom: 1px solid #E4E4E1; padding: 6pt 6pt 6pt 0 }
+tr { page-break-inside: avoid }
+.sev { font-size: 7.5pt; font-weight: 600; padding: 2pt 6pt; border-radius: 99pt; white-space: nowrap }
+.sev-critical { background: #FCE8E6; color: #B3261E } .sev-high { background: #FEEFE3; color: #B54708 }
+.sev-medium { background: #FEF7E0; color: #8A6100 } .sev-low, .sev-info { background: #F1F3F4; color: #5C5C5C }
+.st { font-size: 8pt; font-weight: 600 } .st-pass { color: #137333 } .st-info { color: #5C5C5C } .st-fail, .st-warn { color: #B3261E }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt }
+.card { background: #F5F5F3; border-radius: 10pt; padding: 12pt }
+.scores { display: flex; gap: 10pt; margin-bottom: 6pt } .score b { display: block; font-size: 16pt } .score span { font-size: 7.5pt; color: #5C5C5C }
+.tight { margin: 4pt 0; padding-left: 14pt }
+.callout { background: #0A0A0A; color: #fff; border-radius: 12pt; padding: 16pt 18pt }
+.callout li { margin: 4pt 0 }
+.blue { color: #1F5BFF }
+.pb { page-break-before: always }
+</style></head><body>
+<div class="cover">
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="60 -1600 3600 2160" role="img" aria-label="AIfy"><title>AIfy</title><path d="M589 -1400H832L1341 0H1121L1024 -266H397L301 0H80Z M474 -474H947L710 -1124Z" fill="#0A0A0A"/><rect x="1580.0" y="-1504.0" width="140" height="1598" fill="#1F5BFF"/><rect x="1440.0" y="-1560" width="420" height="112" rx="40" fill="#1F5BFF"/><rect x="1440.0" y="38" width="420" height="112" rx="40" fill="#1F5BFF"/><path transform="translate(1945 0)" d="M377 -1227V-1000H659V-792H377V0H169V-792H50V-1000H169V-1227Q169 -1309 209.0 -1376.5Q249 -1444 316.5 -1484.0Q384 -1524 467 -1524Q527 -1524 584.0 -1500.0Q641 -1476 686 -1426L537 -1279Q526 -1297 506.5 -1306.5Q487 -1316 467 -1316Q430 -1316 403.5 -1290.0Q377 -1264 377 -1227Z" fill="#0A0A0A"/><path transform="translate(2592 0)" d="M805 -1000H1027L479 500H258L439 0L80 -1000H307L543 -285Z" fill="#0A0A0A"/></svg>
+</div>
+  <div>
+    <p class="kick">SEO and AI search audit</p>
+    <h1>aify.solutions</h1>
+    <p class="muted" style="font-size:12pt;margin-top:10pt">How Google and AI assistants see your website today, and what to fix first.</p>
+  </div>
+  <div class="muted">Prepared by AIfy Solutions · December 8, 2026<br>aify.solutions · info@aify.solutions</div>
+</div>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="facts"><div><span>Pages checked</span><b>26</b></div><div><span>On-page checks passed</span><b>99% of 1,222</b></div><div><span>Unknown URLs return 404</span><b><span class="ok">Yes</span></b></div><div><span>Broken internal links</span><b>0</b></div><div><span>Sitemap</span><b>valid, 26 URLs</b></div><div><span>HTTPS certificate valid</span><b><span class="ok">Yes</span></b></div><div><span>http → https in one redirect</span><b><span class="ok">Yes</span></b></div><div><span>AI crawlers can read the site</span><b><span class="ok">Yes</span></b></div><div><span>Content visible without JavaScript</span><b><span class="ok">Yes</span></b></div><div><span>PageSpeed performance (mobile)</span><b>not measured</b></div><div><span>PageSpeed performance (desktop)</span><b>not measured</b></div></div>
+  <p class="muted" style="margin-top:8pt">Issues found: 0 critical, 0 high, 3 medium, 3 low.</p>
+</section>
+
+<section class="callout">
+  <p class="kick" style="color:#9A9AA0">Fix these first</p>
+  <ol><li><b>Thin content</b> (2 pages): Expand the page so it fully answers what a visitor came for: services, prices, areas served, FAQs.</li><li><b>Title too short</b> (2 pages): Write a fuller title (30 to 60 characters) naming the service and the area, e.g. &quot;Emergency plumber in Surrey, BC&quot;.</li><li><b>Links without text</b> (1 page): Give every link readable text or a label so people and search engines know where it goes.</li></ol>
+</section>
+
+<section class="pb">
+  <h2>All issues, most important first</h2>
+  <table><tr><th style="width:12%">Priority</th><th style="width:38%">Issue</th><th style="width:22%">Where</th><th>How to fix</th></tr><tr><td><span class="sev sev-medium">Medium</span></td><td><b>Thin content</b><br><span class="muted">The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.</span></td><td>/about, /contact</td><td>Expand the page so it fully answers what a visitor came for: services, prices, areas served, FAQs.</td></tr><tr><td><span class="sev sev-medium">Medium</span></td><td><b>Title too short</b><br><span class="muted">The title is shorter than 30 characters. A very short title rarely describes the page well enough to earn a click. This is a heuristic, not a search engine rule.</span></td><td>/privacy, /terms</td><td>Write a fuller title (30 to 60 characters) naming the service and the area, e.g. &quot;Emergency plumber in Surrey, BC&quot;.</td></tr><tr><td><span class="sev sev-medium">Medium</span></td><td><b>Links without text</b><br><span class="muted">Some links have no accessible text: no link text, no label and no image alt text.</span></td><td>/demo</td><td>Give every link readable text or a label so people and search engines know where it goes.</td></tr><tr><td><span class="sev sev-low">Low</span></td><td><b>Wide dom node</b><br><span class="muted">One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).</span></td><td>/blog/, /blog/ai-agent-script-framework/, /blog/ai-metrics-to-track/, /blog/ai-receptionist-vs-human-receptionist/ and 4 more</td><td>Minor: split very long lists or grids into smaller groups to speed up rendering.</td></tr><tr><td><span class="sev sev-low">Low</span></td><td><b>Hsts weak</b><br><span class="muted">The Strict-Transport-Security header is weak.</span></td><td>Whole site</td><td>Ask your host to set Strict-Transport-Security with max-age of at least one year.</td></tr><tr><td><span class="sev sev-low">Low</span></td><td><b>Csp missing</b><br><span class="muted">No Content-Security-Policy header is sent.</span></td><td>Whole site</td><td>Optional hardening: add a Content-Security-Policy header at your host.</td></tr></table>
+</section>
+
+<section>
+  <h2>Page speed</h2>
+  <div class="cards"><div class="card"><h3>Mobile</h3><p class="muted">Not measured in this run. Google's PageSpeed service needs an API key; we can run it on request.</p></div><div class="card"><h3>Desktop</h3><p class="muted">Not measured in this run. Google's PageSpeed service needs an API key; we can run it on request.</p></div></div>
+</section>
+
+<section class="pb">
+  <h2>AI search readiness</h2>
+  <p class="muted">Can ChatGPT, Perplexity, Gemini and Google's AI features reach and read the site?</p>
+  <table><tr><th style="width:40%">Check</th><th style="width:12%">Result</th><th>Note</th></tr><tr><td>Primary content present without JavaScript</td><td><span class="st st-pass">Pass</span></td><td class="muted"></td></tr><tr><td>robots.txt reachable</td><td><span class="st st-pass">Pass</span></td><td class="muted"></td></tr><tr><td>Deliberate robots.txt groups for AI user agents</td><td><span class="st st-pass">Pass</span></td><td class="muted"></td></tr><tr><td>Content-Signal preference declared</td><td><span class="st st-info">Optional</span></td><td class="muted">No Content-Signal line. Optional: add one (for example &#x27;Content-Signal: search=yes, ai-input=yes, ai-train=no&#x27;) to each group whose policy you want to state.</td></tr><tr><td>Markdown version of the page</td><td><span class="st st-info">Optional</span></td><td class="muted">Optional. Offer a content-equivalent Markdown version via &#x27;Accept: text/markdown&#x27; (with &#x27;Vary: Accept&#x27;), a rel=&quot;alternate&quot; type=&quot;text/markdown&quot; link, or a .md U</td></tr><tr><td>User-triggered agents and robots.txt</td><td><span class="st st-pass">Pass</span></td><td class="muted"></td></tr><tr><td>llms.txt follows the Lighthouse rules</td><td><span class="st st-pass">Pass</span></td><td class="muted"></td></tr><tr><td>Unknown URLs report missing content</td><td><span class="st st-pass">Pass</span></td><td class="muted"></td></tr><tr><td>WebMCP tools for forms and transactions</td><td><span class="st st-info">Optional</span></td><td class="muted">Optional. If the site has search, booking, checkout or lead forms, register imperative tools bound to the same handlers the UI uses. Static scan only; confirm a</td></tr></table>
+</section>
+
+<section class="pb">
+  <h2>Page by page</h2>
+  <table><tr><th>Page</th><th>Title length</th><th>Description length</th><th>H1s</th><th>Words</th><th>Issues</th></tr><tr><td>/</td><td>53</td><td>148</td><td>1</td><td>515</td><td>0</td></tr><tr><td>/about</td><td>47</td><td>113</td><td>1</td><td>191</td><td>1</td></tr><tr><td>/ai-receptionist</td><td>55</td><td>145</td><td>1</td><td>634</td><td>0</td></tr><tr><td>/ai-receptionist-surrey</td><td>54</td><td>154</td><td>1</td><td>534</td><td>0</td></tr><tr><td>/ai-visibility</td><td>55</td><td>152</td><td>1</td><td>442</td><td>0</td></tr><tr><td>/blog/</td><td>49</td><td>106</td><td>1</td><td>409</td><td>1</td></tr><tr><td>/blog/ai-agent-script-framework/</td><td>53</td><td>134</td><td>1</td><td>969</td><td>1</td></tr><tr><td>/blog/ai-metrics-to-track/</td><td>53</td><td>138</td><td>1</td><td>914</td><td>1</td></tr><tr><td>/blog/ai-receptionist-vs-human-receptionist/</td><td>44</td><td>157</td><td>1</td><td>1001</td><td>1</td></tr><tr><td>/blog/business-processes-to-automate-first/</td><td>45</td><td>151</td><td>1</td><td>975</td><td>1</td></tr><tr><td>/blog/dealership-missed-service-calls/</td><td>50</td><td>159</td><td>1</td><td>1217</td><td>1</td></tr><tr><td>/blog/google-business-profile-local-search/</td><td>49</td><td>155</td><td>1</td><td>926</td><td>1</td></tr><tr><td>/blog/what-is-geo/</td><td>55</td><td>129</td><td>1</td><td>1462</td><td>1</td></tr><tr><td>/contact</td><td>38</td><td>70</td><td>1</td><td>142</td><td>1</td></tr><tr><td>/dealerships</td><td>44</td><td>145</td><td>1</td><td>792</td><td>0</td></tr><tr><td>/demo</td><td>49</td><td>116</td><td>1</td><td>505</td><td>1</td></tr><tr><td>/geo-aeo-local-seo</td><td>57</td><td>143</td><td>1</td><td>561</td><td>0</td></tr><tr><td>/how-we-work</td><td>43</td><td>109</td><td>1</td><td>343</td><td>0</td></tr><tr><td>/local-seo-surrey</td><td>57</td><td>144</td><td>1</td><td>451</td><td>0</td></tr><tr><td>/privacy</td><td>21</td><td>143</td><td>1</td><td>1039</td><td>1</td></tr><tr><td>/solutions</td><td>53</td><td>131</td><td>1</td><td>583</td><td>0</td></tr><tr><td>/terms</td><td>19</td><td>103</td><td>1</td><td>700</td><td>1</td></tr><tr><td>/trust</td><td>43</td><td>144</td><td>1</td><td>486</td><td>0</td></tr><tr><td>/use-cases</td><td>50</td><td>134</td><td>1</td><td>895</td><td>0</td></tr><tr><td>/websites-and-analytics</td><td>43</td><td>155</td><td>1</td><td>490</td><td>0</td></tr><tr><td>/workflow-automation</td><td>47</td><td>150</td><td>1</td><td>466</td><td>0</td></tr></table>
+</section>
+
+<section>
+  <h2>How this audit was done</h2>
+  <p class="muted">Automated checks from claude-seo v2.7.1, run by AIfy Solutions on 2026-12-08: a crawl of up to 26 pages, on-page checks for each, the sitemap, HTTPS and security headers, AI crawler access, and Google PageSpeed Insights where available. Not covered here: rankings, backlinks, Google Business Profile and reviews. AIfy reviews these on a call.</p>
+  <p><b>Want help fixing these?</b> Book a 15-minute call at <span class="blue">aify.solutions/contact</span> or email info@aify.solutions.</p>
+</section>
+</body></html>
