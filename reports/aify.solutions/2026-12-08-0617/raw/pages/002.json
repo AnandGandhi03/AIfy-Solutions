@@ -1,0 +1,101 @@
+{
+ "ok": true,
+ "code": 0,
+ "stderr": "",
+ "data": {
+  "url": "https://aify.solutions/ai-receptionist",
+  "source": "url",
+  "status_code": 200,
+  "headers_available": true,
+  "facts": {
+   "title": "AI Receptionist and Chatbot for Small Businesses | AIfy",
+   "title_length": 55,
+   "title_count": 1,
+   "meta_description": "An AI receptionist that answers calls and website chats day and night, books into your calendar, and hands anything it can't handle to your team.",
+   "meta_description_length": 145,
+   "h1": [
+    "An AI receptionist that answers every call and chat."
+   ],
+   "h1_count": 1,
+   "heading_level_skips": 0,
+   "template_heading_level_skips": 0,
+   "canonical": "https://aify.solutions/ai-receptionist",
+   "canonical_status": "self",
+   "canonical_note": null,
+   "meta_robots": null,
+   "x_robots_tag": null,
+   "x_robots_other_agents": [],
+   "hreflang_count": 0,
+   "lang": "en",
+   "has_doctype": true,
+   "meta_charset": "utf-8",
+   "header_charset": "utf-8",
+   "has_viewport": true,
+   "images": {
+    "total": 2,
+    "missing_alt": 0,
+    "empty_alt": 1,
+    "missing_dimensions": 0,
+    "first_image_lazy": false
+   },
+   "links": {
+    "total": 45,
+    "without_text": 0,
+    "generic_anchor": 0,
+    "http_on_https": 0
+   },
+   "mixed_content": 0,
+   "url": {
+    "length": 38,
+    "query_params": []
+   },
+   "html_bytes": 29059,
+   "dom": {
+    "nodes": 207,
+    "max_depth": 11,
+    "max_children": 23,
+    "widest_element": "head"
+   },
+   "open_graph": {
+    "og:type": "website",
+    "og:site_name": "AIfy Solutions",
+    "og:title": "AI Receptionist and Chatbot for Small Businesses | AIfy",
+    "og:description": "An AI receptionist that answers calls and website chats day and night, books into your calendar, and hands anything it can't handle to your team.",
+    "og:url": "https://aify.solutions/ai-receptionist",
+    "og:image": "https://aify.solutions/assets/aify-og.png"
+   },
+   "jsonld_blocks": 2,
+   "jsonld_invalid": 0,
+   "word_count": 634,
+   "words_measured": true,
+   "title_relevance": 0.8,
+   "description_relevance": 1.0
+  },
+  "findings": [],
+  "not_checked": [],
+  "thresholds": {
+   "title_min_chars": 30,
+   "title_max_chars": 60,
+   "meta_description_min_chars": 120,
+   "meta_description_max_chars": 160,
+   "url_max_chars": 100,
+   "html_max_bytes": 2000000,
+   "thin_content_min_words": 200,
+   "dom_max_depth": 32,
+   "dom_max_children": 60,
+   "title_relevance_min": 0.3,
+   "description_relevance_min": 0.2,
+   "relevance_min_words": 50,
+   "evidence_max_chars": 200
+  },
+  "summary": {
+   "Critical": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 0,
+   "total": 0,
+   "checks_run": 47
+  }
+ },
+ "seconds": 0.4
+}

@@ -1,0 +1,17 @@
+{
+ "pagespeed": {
+  "ok": false
+ },
+ "transport": {
+  "ok": true
+ },
+ "agentic": {
+  "ok": true
+ },
+ "crawl": {
+  "ok": true
+ },
+ "sitemap": {
+  "ok": true
+ }
+}

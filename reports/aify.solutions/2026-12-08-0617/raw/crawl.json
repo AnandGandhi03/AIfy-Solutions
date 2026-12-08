@@ -1,0 +1,1241 @@
+{
+ "ok": true,
+ "code": 0,
+ "stderr": "",
+ "data": {
+  "meta": {
+   "start_url": "https://aify.solutions/",
+   "canonical_host": "aify.solutions",
+   "pages_crawled": 40,
+   "max_pages": 40,
+   "robots_skipped": 0,
+   "robots_status": "ok",
+   "robots_http_status": 200,
+   "robots_error": null,
+   "crawl_blocked_reason": null,
+   "errors_count": 0,
+   "sitemap_urls_count": 26,
+   "depth_limited": false,
+   "rate_limited": false,
+   "truncated": true,
+   "crawl_complete": false
+  },
+  "summary": {
+   "status_counts": {
+    "200": 40
+   },
+   "duplicate_titles": [
+    {
+     "title": "Book a 15-minute demo | AIfy Solutions",
+     "urls": [
+      "https://aify.solutions/contact",
+      "https://aify.solutions/contact?job=AI+visibility+report",
+      "https://aify.solutions/contact?job=After-hours+answering",
+      "https://aify.solutions/contact?job=Appointment+reminders",
+      "https://aify.solutions/contact?job=Booking+by+phone",
+      "https://aify.solutions/contact?job=Busy-line+overflow",
+      "https://aify.solutions/contact?job=Call+summary+to+your+team",
+      "https://aify.solutions/contact?job=Cancelled-slot+fill",
+      "https://aify.solutions/contact?job=Document+chasing",
+      "https://aify.solutions/contact?job=Due-for-service+recall",
+      "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+      "https://aify.solutions/contact?job=Intake+to+file",
+      "https://aify.solutions/contact?job=Is+it+ready%3F+calls",
+      "https://aify.solutions/contact?job=Lead+source+report",
+      "https://aify.solutions/contact?job=Missed-call+report"
+     ]
+    }
+   ],
+   "duplicate_descriptions": [
+    {
+     "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+     "urls": [
+      "https://aify.solutions/contact",
+      "https://aify.solutions/contact?job=AI+visibility+report",
+      "https://aify.solutions/contact?job=After-hours+answering",
+      "https://aify.solutions/contact?job=Appointment+reminders",
+      "https://aify.solutions/contact?job=Booking+by+phone",
+      "https://aify.solutions/contact?job=Busy-line+overflow",
+      "https://aify.solutions/contact?job=Call+summary+to+your+team",
+      "https://aify.solutions/contact?job=Cancelled-slot+fill",
+      "https://aify.solutions/contact?job=Document+chasing",
+      "https://aify.solutions/contact?job=Due-for-service+recall",
+      "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+      "https://aify.solutions/contact?job=Intake+to+file",
+      "https://aify.solutions/contact?job=Is+it+ready%3F+calls",
+      "https://aify.solutions/contact?job=Lead+source+report",
+      "https://aify.solutions/contact?job=Missed-call+report"
+     ]
+    }
+   ],
+   "duplicate_h1s": [
+    {
+     "h1": "Hear it answer a call from your business.",
+     "urls": [
+      "https://aify.solutions/contact",
+      "https://aify.solutions/contact?job=AI+visibility+report",
+      "https://aify.solutions/contact?job=After-hours+answering",
+      "https://aify.solutions/contact?job=Appointment+reminders",
+      "https://aify.solutions/contact?job=Booking+by+phone",
+      "https://aify.solutions/contact?job=Busy-line+overflow",
+      "https://aify.solutions/contact?job=Call+summary+to+your+team",
+      "https://aify.solutions/contact?job=Cancelled-slot+fill",
+      "https://aify.solutions/contact?job=Document+chasing",
+      "https://aify.solutions/contact?job=Due-for-service+recall",
+      "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+      "https://aify.solutions/contact?job=Intake+to+file",
+      "https://aify.solutions/contact?job=Is+it+ready%3F+calls",
+      "https://aify.solutions/contact?job=Lead+source+report",
+      "https://aify.solutions/contact?job=Missed-call+report"
+     ]
+    }
+   ],
+   "missing_titles": [],
+   "missing_descriptions": [],
+   "thin_pages_under_300w": [
+    "https://aify.solutions/about",
+    "https://aify.solutions/contact",
+    "https://aify.solutions/contact?job=AI+visibility+report",
+    "https://aify.solutions/contact?job=After-hours+answering",
+    "https://aify.solutions/contact?job=Appointment+reminders",
+    "https://aify.solutions/contact?job=Booking+by+phone",
+    "https://aify.solutions/contact?job=Busy-line+overflow",
+    "https://aify.solutions/contact?job=Call+summary+to+your+team",
+    "https://aify.solutions/contact?job=Cancelled-slot+fill",
+    "https://aify.solutions/contact?job=Document+chasing",
+    "https://aify.solutions/contact?job=Due-for-service+recall",
+    "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+    "https://aify.solutions/contact?job=Intake+to+file",
+    "https://aify.solutions/contact?job=Is+it+ready%3F+calls",
+    "https://aify.solutions/contact?job=Lead+source+report",
+    "https://aify.solutions/contact?job=Missed-call+report"
+   ],
+   "redirect_chains": [],
+   "broken_internal_links": [],
+   "orphan_urls": [],
+   "orphans_verified": false,
+   "unverified_orphan_candidates": [],
+   "uncrawled_sitemap_urls": [],
+   "ai_directive_pages": [],
+   "top_linked_pages": [
+    {
+     "url": "https://aify.solutions/",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/about",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/ai-receptionist",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/ai-receptionist-surrey",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/ai-visibility",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/blog",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/contact",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/dealerships",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/demo",
+     "inlinks": 39
+    },
+    {
+     "url": "https://aify.solutions/geo-aeo-local-seo",
+     "inlinks": 39
+    }
+   ],
+   "least_linked_pages": [
+    {
+     "url": "https://aify.solutions/contact?job=AI+visibility+report",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=After-hours+answering",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Appointment+reminders",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Booking+by+phone",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Busy-line+overflow",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Call+summary+to+your+team",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Cancelled-slot+fill",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Document+chasing",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Due-for-service+recall",
+     "inlinks": 1
+    },
+    {
+     "url": "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+     "inlinks": 1
+    }
+   ]
+  },
+  "pages": [
+   {
+    "url": "https://aify.solutions/",
+    "final_url": "https://aify.solutions/",
+    "status": 200,
+    "depth": 0,
+    "redirect_hops": 0,
+    "title": "AIfy Solutions | AI Receptionists & GEO in Surrey, BC",
+    "title_len": 53,
+    "meta_description": "Custom AI that answers your calls, follows up with customers and gets you found in Google and AI search. Built in Surrey, BC. Book a 15-minute demo.",
+    "desc_len": 148,
+    "h1": [
+     "AI built for the way your business runs."
+    ],
+    "h1_count": 1,
+    "word_count": 537,
+    "canonical": "https://aify.solutions/",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 4,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization",
+     "ProfessionalService",
+     "WebSite"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/about",
+    "final_url": "https://aify.solutions/about",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "About AIfy Solutions | AI company in Surrey, BC",
+    "title_len": 47,
+    "meta_description": "AIfy Solutions is a product-led team in Surrey, BC that designs and builds AI around how businesses actually run.",
+    "desc_len": 113,
+    "h1": [
+     "Every business deserves AI that fits, not a tool bolted on."
+    ],
+    "h1_count": 1,
+    "word_count": 207,
+    "canonical": "https://aify.solutions/about",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/ai-receptionist",
+    "final_url": "https://aify.solutions/ai-receptionist",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "AI Receptionist and Chatbot for Small Businesses | AIfy",
+    "title_len": 55,
+    "meta_description": "An AI receptionist that answers calls and website chats day and night, books into your calendar, and hands anything it can't handle to your team.",
+    "desc_len": 145,
+    "h1": [
+     "An AI receptionist that answers every call and chat."
+    ],
+    "h1_count": 1,
+    "word_count": 656,
+    "canonical": "https://aify.solutions/ai-receptionist",
+    "inlinks": 39,
+    "outlinks": 21,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Service"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/ai-receptionist-surrey",
+    "final_url": "https://aify.solutions/ai-receptionist-surrey",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "AI Receptionist for Surrey Businesses | AIfy Solutions",
+    "title_len": 54,
+    "meta_description": "An AI receptionist for Surrey, BC businesses: answers missed calls, books after hours, follows up with customers and hands off to your staff. Book a demo.",
+    "desc_len": 154,
+    "h1": [
+     "AI receptionist for Surrey businesses"
+    ],
+    "h1_count": 1,
+    "word_count": 549,
+    "canonical": "https://aify.solutions/ai-receptionist-surrey",
+    "inlinks": 39,
+    "outlinks": 21,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Service"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/ai-visibility",
+    "final_url": "https://aify.solutions/ai-visibility",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Free AI visibility check: does AI recommend you? | AIfy",
+    "title_len": 55,
+    "meta_description": "Free GEO / AEO check: see whether AI assistants with live web search name your business when customers ask, who they recommend instead, and what to fix.",
+    "desc_len": 152,
+    "h1": [
+     "When customers ask AI who to call, do they hear your name?"
+    ],
+    "h1_count": 1,
+    "word_count": 535,
+    "canonical": "https://aify.solutions/ai-visibility",
+    "inlinks": 39,
+    "outlinks": 19,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog",
+    "final_url": "https://aify.solutions/blog",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Blog: AI receptionists, automation and GEO | AIfy",
+    "title_len": 49,
+    "meta_description": "Practical guides on AI receptionists, automation, GEO and local search for small and mid-sized businesses.",
+    "desc_len": 106,
+    "h1": [
+     "The AIfy blog"
+    ],
+    "h1_count": 1,
+    "word_count": 411,
+    "canonical": "https://aify.solutions/blog/",
+    "inlinks": 39,
+    "outlinks": 25,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Blog",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/ai-agent-script-framework",
+    "final_url": "https://aify.solutions/blog/ai-agent-script-framework",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "How to design an AI phone agent customers like | AIfy",
+    "title_len": 53,
+    "meta_description": "The conversation design framework we use for AI receptionists and chat agents, from greeting to hand-off, with examples you can adapt.",
+    "desc_len": 134,
+    "h1": [
+     "How to design an AI phone or chat agent customers actually like"
+    ],
+    "h1_count": 1,
+    "word_count": 1005,
+    "canonical": "https://aify.solutions/blog/ai-agent-script-framework/",
+    "inlinks": 3,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/ai-metrics-to-track",
+    "final_url": "https://aify.solutions/blog/ai-metrics-to-track",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "7 metrics to track when AI answers your phones | AIfy",
+    "title_len": 53,
+    "meta_description": "The seven numbers that show whether your AI receptionist, chat agent or GEO work is paying off, and how to track them without a data team.",
+    "desc_len": 138,
+    "h1": [
+     "7 metrics to track once AI is answering your phones and website"
+    ],
+    "h1_count": 1,
+    "word_count": 944,
+    "canonical": "https://aify.solutions/blog/ai-metrics-to-track/",
+    "inlinks": 4,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/ai-receptionist-vs-human-receptionist",
+    "final_url": "https://aify.solutions/blog/ai-receptionist-vs-human-receptionist",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "AI receptionist vs human receptionist | AIfy",
+    "title_len": 44,
+    "meta_description": "Where an AI receptionist beats a person, where a person still wins, and how most small businesses end up using both. A practical comparison without the hype.",
+    "desc_len": 157,
+    "h1": [
+     "AI receptionist vs human receptionist, an honest comparison for small businesses"
+    ],
+    "h1_count": 1,
+    "word_count": 1028,
+    "canonical": "https://aify.solutions/blog/ai-receptionist-vs-human-receptionist/",
+    "inlinks": 9,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/business-processes-to-automate-first",
+    "final_url": "https://aify.solutions/blog/business-processes-to-automate-first",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "5 business processes to automate first | AIfy",
+    "title_len": 45,
+    "meta_description": "Which business processes to automate first, how to pick them, and how to avoid automating a mess. A practical guide for small and mid-sized businesses.",
+    "desc_len": 151,
+    "h1": [
+     "The 5 business processes to automate first, and the order that matters"
+    ],
+    "h1_count": 1,
+    "word_count": 1002,
+    "canonical": "https://aify.solutions/blog/business-processes-to-automate-first/",
+    "inlinks": 4,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/dealership-missed-service-calls",
+    "final_url": "https://aify.solutions/blog/dealership-missed-service-calls",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "What missed service calls cost a dealership | AIfy",
+    "title_len": 50,
+    "meta_description": "A simple way to work out what unanswered service calls cost your store, why they happen, and a step-by-step plan to answer every call without adding headcount.",
+    "desc_len": 159,
+    "h1": [
+     "What missed service calls cost a dealership, and how to answer every one"
+    ],
+    "h1_count": 1,
+    "word_count": 1252,
+    "canonical": "https://aify.solutions/blog/dealership-missed-service-calls/",
+    "inlinks": 7,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/google-business-profile-local-search",
+    "final_url": "https://aify.solutions/blog/google-business-profile-local-search",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Google Business Profile: what to fix first | AIfy",
+    "title_len": 49,
+    "meta_description": "A prioritised checklist for your Google Business Profile and local search, from categories and hours to reviews and service pages, written for busy owners.",
+    "desc_len": 155,
+    "h1": [
+     "Google Business Profile and local search, what to fix first"
+    ],
+    "h1_count": 1,
+    "word_count": 943,
+    "canonical": "https://aify.solutions/blog/google-business-profile-local-search/",
+    "inlinks": 4,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/blog/what-is-geo",
+    "final_url": "https://aify.solutions/blog/what-is-geo",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "What is GEO (or AEO)? Get recommended by ChatGPT | AIfy",
+    "title_len": 55,
+    "meta_description": "GEO and AEO explained in plain English, with a practical checklist to help AI assistants find, trust and recommend your business.",
+    "desc_len": 129,
+    "h1": [
+     "What is GEO (or AEO)? How to get your business recommended by ChatGPT, Perplexity and Gemini"
+    ],
+    "h1_count": 1,
+    "word_count": 1503,
+    "canonical": "https://aify.solutions/blog/what-is-geo/",
+    "inlinks": 12,
+    "outlinks": 23,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact",
+    "final_url": "https://aify.solutions/contact",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=AI+visibility+report",
+    "final_url": "https://aify.solutions/contact?job=AI+visibility+report",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=After-hours+answering",
+    "final_url": "https://aify.solutions/contact?job=After-hours+answering",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Appointment+reminders",
+    "final_url": "https://aify.solutions/contact?job=Appointment+reminders",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Booking+by+phone",
+    "final_url": "https://aify.solutions/contact?job=Booking+by+phone",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Busy-line+overflow",
+    "final_url": "https://aify.solutions/contact?job=Busy-line+overflow",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Call+summary+to+your+team",
+    "final_url": "https://aify.solutions/contact?job=Call+summary+to+your+team",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Cancelled-slot+fill",
+    "final_url": "https://aify.solutions/contact?job=Cancelled-slot+fill",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Document+chasing",
+    "final_url": "https://aify.solutions/contact?job=Document+chasing",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Due-for-service+recall",
+    "final_url": "https://aify.solutions/contact?job=Due-for-service+recall",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+    "final_url": "https://aify.solutions/contact?job=Google+Business+Profile+upkeep",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Intake+to+file",
+    "final_url": "https://aify.solutions/contact?job=Intake+to+file",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Is+it+ready%3F+calls",
+    "final_url": "https://aify.solutions/contact?job=Is+it+ready%3F+calls",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Lead+source+report",
+    "final_url": "https://aify.solutions/contact?job=Lead+source+report",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/contact?job=Missed-call+report",
+    "final_url": "https://aify.solutions/contact?job=Missed-call+report",
+    "status": 200,
+    "depth": 2,
+    "redirect_hops": 0,
+    "title": "Book a 15-minute demo | AIfy Solutions",
+    "title_len": 38,
+    "meta_description": "Book a 15-minute call and hear a live demo built around your business.",
+    "desc_len": 70,
+    "h1": [
+     "Hear it answer a call from your business."
+    ],
+    "h1_count": 1,
+    "word_count": 210,
+    "canonical": "https://aify.solutions/contact",
+    "inlinks": 1,
+    "outlinks": 19,
+    "images_total": 3,
+    "images_missing_alt": 2,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/dealerships",
+    "final_url": "https://aify.solutions/dealerships",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "AI voice agent for dealership service | AIfy",
+    "title_len": 44,
+    "meta_description": "Every service call, answered. AIfy books into your schedule, handles \"is my car ready?\" and brings back customers who are due. Try the live demo.",
+    "desc_len": 145,
+    "h1": [
+     "Every service call, answered."
+    ],
+    "h1_count": 1,
+    "word_count": 832,
+    "canonical": "https://aify.solutions/dealerships",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/demo",
+    "final_url": "https://aify.solutions/demo",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Live demo: AI service desk for dealerships | AIfy",
+    "title_len": 49,
+    "meta_description": "Call our AI service desk from your browser and watch it answer, book, text the customer and brief the advisor, live.",
+    "desc_len": 116,
+    "h1": [
+     "Call our AI service desk. Watch it work."
+    ],
+    "h1_count": 1,
+    "word_count": 645,
+    "canonical": "https://aify.solutions/demo",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 3,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/geo-aeo-local-seo",
+    "final_url": "https://aify.solutions/geo-aeo-local-seo",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "GEO, AEO and Local SEO: Get Found in Google and AI | AIfy",
+    "title_len": 57,
+    "meta_description": "Show up when people ask ChatGPT, Perplexity, Gemini or Google who to call, and in local search and Maps. Start with a free AI visibility check.",
+    "desc_len": 143,
+    "h1": [
+     "Get found on Google, Maps and in AI answers."
+    ],
+    "h1_count": 1,
+    "word_count": 575,
+    "canonical": "https://aify.solutions/geo-aeo-local-seo",
+    "inlinks": 39,
+    "outlinks": 20,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Service"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/how-we-work",
+    "final_url": "https://aify.solutions/how-we-work",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "How we work: fixed-price AI projects | AIfy",
+    "title_len": 43,
+    "meta_description": "From first call to live in weeks: discovery, a fixed-price proposal, build and test, then launch and improve.",
+    "desc_len": 109,
+    "h1": [
+     "From first call to live in weeks."
+    ],
+    "h1_count": 1,
+    "word_count": 358,
+    "canonical": "https://aify.solutions/how-we-work",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/local-seo-surrey",
+    "final_url": "https://aify.solutions/local-seo-surrey",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Local SEO in Surrey, BC: Google Maps and AI Search | AIfy",
+    "title_len": 57,
+    "meta_description": "Local SEO for Surrey, BC businesses: Google Business Profile, local pages, reviews and AI search visibility, so nearby customers find you first.",
+    "desc_len": 144,
+    "h1": [
+     "Local SEO for Surrey businesses"
+    ],
+    "h1_count": 1,
+    "word_count": 471,
+    "canonical": "https://aify.solutions/local-seo-surrey",
+    "inlinks": 39,
+    "outlinks": 20,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Service"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/privacy",
+    "final_url": "https://aify.solutions/privacy",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Privacy policy | AIfy",
+    "title_len": 21,
+    "meta_description": "How AIfy Solutions collects, uses and protects personal information, including our AI agent, live demo, demo phone line and requested AI calls.",
+    "desc_len": 143,
+    "h1": [
+     "Privacy policy"
+    ],
+    "h1_count": 1,
+    "word_count": 1074,
+    "canonical": "https://aify.solutions/privacy",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/solutions",
+    "final_url": "https://aify.solutions/solutions",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "AI receptionists, automation, GEO and websites | AIfy",
+    "title_len": 53,
+    "meta_description": "AI chatbot and receptionist, workflow automation, GEO, website development, AI analytics and local SEO, built around your business.",
+    "desc_len": 131,
+    "h1": [
+     "Six things we build. One standard."
+    ],
+    "h1_count": 1,
+    "word_count": 597,
+    "canonical": "https://aify.solutions/solutions",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/terms",
+    "final_url": "https://aify.solutions/terms",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Terms of use | AIfy",
+    "title_len": 19,
+    "meta_description": "The terms for using aify.solutions, Ify (our website assistant), the live demo and the demo phone line.",
+    "desc_len": 103,
+    "h1": [
+     "Terms of use"
+    ],
+    "h1_count": 1,
+    "word_count": 721,
+    "canonical": "https://aify.solutions/terms",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/trust",
+    "final_url": "https://aify.solutions/trust",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Trust: plain answers about your data | AIfy",
+    "title_len": 43,
+    "meta_description": "What AIfy does with your customers' information: who sees it, AI training, call transcripts, approvals, data ownership and the providers we use.",
+    "desc_len": 144,
+    "h1": [
+     "Plain answers about your data."
+    ],
+    "h1_count": 1,
+    "word_count": 514,
+    "canonical": "https://aify.solutions/trust",
+    "inlinks": 39,
+    "outlinks": 18,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/use-cases",
+    "final_url": "https://aify.solutions/use-cases",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Use cases: jobs AIfy runs for your business | AIfy",
+    "title_len": 50,
+    "meta_description": "25 jobs AIfy builds and runs, from after-hours call answering and missed-call text back to review requests and a Monday numbers email.",
+    "desc_len": 134,
+    "h1": [
+     "Pick the job your team keeps putting off."
+    ],
+    "h1_count": 1,
+    "word_count": 893,
+    "canonical": "https://aify.solutions/use-cases",
+    "inlinks": 39,
+    "outlinks": 43,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "Organization"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/websites-and-analytics",
+    "final_url": "https://aify.solutions/websites-and-analytics",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Website Development and AI Analytics | AIfy",
+    "title_len": 43,
+    "meta_description": "Fast, mobile-first websites built for people and AI search, with booking and lead capture, plus dashboards and weekly summaries of the numbers that matter.",
+    "desc_len": 155,
+    "h1": [
+     "Websites that bring in work, and numbers you can act on."
+    ],
+    "h1_count": 1,
+    "word_count": 503,
+    "canonical": "https://aify.solutions/websites-and-analytics",
+    "inlinks": 39,
+    "outlinks": 20,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Service"
+    ],
+    "ai_directives_count": 0
+   },
+   {
+    "url": "https://aify.solutions/workflow-automation",
+    "final_url": "https://aify.solutions/workflow-automation",
+    "status": 200,
+    "depth": 1,
+    "redirect_hops": 0,
+    "title": "Workflow Automation for Small Businesses | AIfy",
+    "title_len": 47,
+    "meta_description": "Follow-ups, data entry, invoicing and reminders that run on their own, connected to the tools you already use. Customer messages can wait for your OK.",
+    "desc_len": 150,
+    "h1": [
+     "Workflow automation for the work your team keeps re-typing."
+    ],
+    "h1_count": 1,
+    "word_count": 486,
+    "canonical": "https://aify.solutions/workflow-automation",
+    "inlinks": 39,
+    "outlinks": 20,
+    "images_total": 2,
+    "images_missing_alt": 1,
+    "schema_types": [
+     "FAQPage",
+     "Service"
+    ],
+    "ai_directives_count": 0
+   }
+  ]
+ },
+ "seconds": 7.4
+}
