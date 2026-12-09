@@ -24,6 +24,8 @@ ENGAGE: needs the owner's list of 10 accounts (5 reach, 3 peers, 2 buyers).
 - Existing grid (before Dec): lead intake reel, HVAC after-hours reel, dealership missed calls carousel, Ify "Done!" reel, presenter intro reel, 4 old-brand posts (to archive)
 
 ## Rules for whoever makes next week's posts
+
+- From Dec 9: Ify carries the content. No face-to-camera clips from the owner for now. Reels lead with Ify as a recurring character (night shift, booking a slot, catching a missed call) or a screen recording of the live demo at aify.solutions/demo answering and booking a real call. Use large rounded caption bubbles so Reels work muted. Learned from @aircallhq: every tile is a Reel with a face or character in frame one.
 - Same look: white/black/signal blue #1F5BFF, Geist, AIfy logo. End cards: logo, "AIfy Solutions", aify.solutions, info@aify.solutions (no button-style CTA in video).
 - No invented stats, testimonials or client results. Use AIfy's own real events and numbers only.
 - No em dashes. Three hashtags. First caption line must be unique (the publisher uses it to avoid double posts).
