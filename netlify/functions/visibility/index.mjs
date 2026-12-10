@@ -3,6 +3,7 @@
 // POST /api/visibility { action: "ask", id, index }  -> result for one question (run in parallel from the browser)
 // POST /api/visibility { action: "finish", id }      -> score + recommendations; the lead is saved and the team notified
 // GET  /api/visibility?id=...                        -> stored report (shareable link)
+import crypto from "node:crypto";
 import { makeQuestions, askEngine, detectMention, extractBusinesses, recommend } from "../../lib/visibility.mjs";
 import { store } from "../../lib/store.mjs";
 import { saveLead, validEmail } from "../../lib/leads.mjs";
@@ -47,7 +48,7 @@ export default async (req) => {
     let questions;
     try { questions = await makeQuestions(c); }
     catch (e) { console.error(e); return json({ error: "We couldn't start the check just now. Please try again in a minute." }, 502, cors); }
-    const id = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).slice(0, 20);
+    const id = crypto.randomBytes(16).toString("hex"); // 128-bit and unguessable; fits the id check below
     const check = { id, createdAt: new Date().toISOString(), status: "running", ...c, questions, results: questions.map((q) => ({ question: q, pending: true })), engine: process.env.VISIBILITY_ENGINE === "perplexity" ? "Perplexity" : "Claude with web search" };
     await checks.setJSON(id, check);
     return json({ id, questions, engine: check.engine }, 200, cors);
