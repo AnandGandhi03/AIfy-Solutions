@@ -19,7 +19,7 @@ function allowedList() {
 export function originAllowed(origin) {
   const list = allowedList();
   if (!list.length || !origin) return true;
-  try { return list.includes(origin) || /\.netlify\.app$/.test(new URL(origin).hostname); } catch { return false; }
+  try { return list.includes(origin) || /^(?:[a-z0-9-]+--)?aifysolutions\.netlify\.app$/.test(new URL(origin).hostname); } catch { return false; }
 }
 export function corsHeaders(origin) {
   const list = allowedList();
