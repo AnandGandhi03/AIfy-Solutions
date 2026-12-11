@@ -61,3 +61,12 @@ API keys stay on the server. Messages are length-capped; demo calls end after 10
 - IndexNow: after each production deploy, `netlify/functions/deploy-succeeded` submits sitemap URLs changed since the last run to IndexNow (Bing, which feeds ChatGPT search and Copilot). The key file is `public/7bc4d0b90c7982bc8176414fbcafc99a.txt`; don't delete it. Check the function log in Netlify for `IndexNow: N URL(s) submitted, status 202`. Tests: `node --test netlify/lib/indexnow.test.mjs`.
 - URL forms: pages have no trailing slash (`/about`), blog paths do (`/blog/what-is-geo/`). `netlify/edge-functions/canonical-url.js` 301-redirects the other forms (`/about/`, `/about.html`, `/blog/x`, `.../index.html`).
 - `/case-studies` is hidden (noindex, not linked) until real, client-approved case studies exist. Template: `content/case-studies/TEMPLATE.md`.
+
+## TikTok drafts
+
+AIfy's TikTok posts go out as drafts to the TikTok inbox (Content Posting API, upload mode); the owner taps Post in the app.
+
+- Connect once: open https://aify.solutions/api/tiktok/login and approve AIfy Publisher. Only the first connected account can reconnect.
+- Netlify env: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` (sandbox values until TikTok approves the app), `TIKTOK_PUBLISH_KEY` (same value as the GitHub secret).
+- Code: `netlify/lib/tiktok.mjs`, `netlify/functions/tiktok/`. Tests: `node --test netlify/lib/tiktok.test.mjs`.
+- Media must live on https://aify.solutions/ (the verified URL prefix). The signature file `public/tiktokr8LJiDlfDqLbJDMjaVXwClLJxvQHbkDD.txt` must stay.
