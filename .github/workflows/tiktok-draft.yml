@@ -1,0 +1,51 @@
+name: TikTok draft
+# Sends one video or a set of photos to AIfy's TikTok inbox as a draft.
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: video or photo
+        required: true
+        default: video
+      urls:
+        description: Media URL(s) on https://aify.solutions/, comma-separated for photos
+        required: true
+      title:
+        description: Photo post title (photos only)
+        required: false
+      caption:
+        description: Photo post caption (photos only)
+        required: false
+      publish_id:
+        description: Only check this draft's status instead of sending
+        required: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send draft or check status
+        env:
+          KEY: ${{ secrets.TIKTOK_PUBLISH_KEY }}
+          TYPE: ${{ inputs.type }}
+          URLS: ${{ inputs.urls }}
+          TITLE: ${{ inputs.title }}
+          CAPTION: ${{ inputs.caption }}
+          PID: ${{ inputs.publish_id }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::TIKTOK_PUBLISH_KEY secret is missing"; exit 1; fi
+          if [ -n "$PID" ]; then
+            curl -sS -H "x-publish-key: $KEY" "https://aify.solutions/api/tiktok/status?publish_id=$PID"; echo; exit 0
+          fi
+          BODY=$(python3 - <<'PY'
+          import json, os
+          t = os.environ["TYPE"].strip()
+          urls = [u.strip() for u in os.environ["URLS"].split(",") if u.strip()]
+          b = {"type": t}
+          if t == "video": b["url"] = urls[0]
+          else: b.update(urls=urls, title=os.environ.get("TITLE",""), caption=os.environ.get("CAPTION",""))
+          print(json.dumps(b))
+          PY
+          )
+          OUT=$(curl -sS -X POST -H "x-publish-key: $KEY" -H "content-type: application/json" --data "$BODY" https://aify.solutions/api/tiktok/draft)
+          echo "$OUT"
+          echo "$OUT" | grep -q publish_id && echo "::notice title=TikTok::Draft sent to the TikTok inbox: $OUT" || { echo "::error title=TikTok::$OUT"; exit 1; }
