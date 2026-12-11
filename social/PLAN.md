@@ -25,6 +25,8 @@ ENGAGE: needs the owner's list of 10 accounts (5 reach, 3 peers, 2 buyers).
 
 ## Rules for whoever makes next week's posts
 
+- TikTok (from Dec 11): every published Instagram post also goes to AIfy's TikTok inbox as a draft (scripts/social/publish.mjs, needs secret TIKTOK_PUBLISH_KEY). Reels arrive without a caption: the log prints it between "----- TikTok caption" and "----- end caption -----". Each post-time reminder must send Anand the Instagram link, confirm the TikTok draft, and for Reels include that caption so he can paste it before tapping Post. Make Reels work on TikTok too: 9:16, hook in the first second, no Instagram-only wording. The TikTok connection expires 2027-06-09; remind Anand in late May 2027 to reopen https://aify.solutions/api/tiktok/login.
+
 - From Dec 9: Ify carries the content. No face-to-camera clips from the owner for now. Reels lead with Ify as a recurring character (night shift, booking a slot, catching a missed call) or a screen recording of the live demo at aify.solutions/demo answering and booking a real call. Use large rounded caption bubbles so Reels work muted. Learned from @aircallhq: every tile is a Reel with a face or character in frame one.
 - Same look: white/black/signal blue #1F5BFF, Geist, AIfy logo. End cards: logo, "AIfy Solutions", aify.solutions, info@aify.solutions (no button-style CTA in video).
 - No invented stats, testimonials or client results. Use AIfy's own real events and numbers only.
