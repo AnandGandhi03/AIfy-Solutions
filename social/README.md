@@ -47,3 +47,7 @@ The Instagram account must be a **Business** or **Creator** account.
 1. In the app, add the **Instagram** product with **API setup with Instagram login**, then under **Generate access tokens** add @aifysolutions, log in, and copy the token.
 2. Save it as the secret `IG_ACCESS_TOKEN`. Leave `IG_USER_ID` unset.
 3. Optional, keeps the token alive: create a fine-grained GitHub token with **Secrets: read and write** on this repo only and save it as the secret `SECRETS_PAT`. The Monday refresh then saves the extended token by itself. Without it, paste a new token every 60 days.
+
+## TikTok
+
+TikTok posts go to AIfy's TikTok inbox as drafts (the owner taps Post). Send one by hand with the "TikTok draft" workflow (Actions tab): type `video` and a URL like `https://aify.solutions/social/2026-12/reel-voicemail.mp4`, or type `photo` with comma-separated JPG URLs plus a title and caption. Setup details are in the main README under "TikTok drafts".
