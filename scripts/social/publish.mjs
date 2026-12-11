@@ -135,6 +135,27 @@ export function client({ token, userId = '', version = '', fetchImpl = fetch, sl
   };
 }
 
+// TikTok: after an Instagram post goes out, send the same media to AIfy's TikTok
+// inbox as a draft (the owner taps Post). Video drafts carry no caption, so the
+// caption is printed for the owner to paste.
+export function tiktokItem(item) {
+  if (item.type === 'reel') return { type: 'video', url: item.video };
+  const urls = item.type === 'carousel' ? item.images : [item.image];
+  const first = String(item.caption ?? '').split('\n')[0].replace(/[#@]\S+/g, '').trim();
+  return { type: 'photo', urls, title: first.slice(0, 90), caption: item.caption };
+}
+
+export async function sendTikTok(item, key, fetchImpl = fetch) {
+  const res = await fetchImpl('https://aify.solutions/api/tiktok/draft', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-publish-key': key },
+    body: JSON.stringify(tiktokItem(item)),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.publish_id) throw new Error(j.error ?? `HTTP ${res.status}`);
+  return j.publish_id;
+}
+
 async function main() {
   const queue = JSON.parse(await readFile(new URL('../../social/queue.json', import.meta.url), 'utf8'));
   const problems = queue.flatMap(check);
@@ -167,6 +188,16 @@ async function main() {
     try {
       const { id, permalink } = await ig.publish(me.user_id ?? me.id, item);
       console.log(`::notice title=Published on Instagram::${item.id} → ${permalink ?? id}`);
+      const ttKey = (process.env.TIKTOK_PUBLISH_KEY ?? '').trim();
+      if (ttKey && !item.skipTikTok) {
+        try {
+          await sendTikTok(item, ttKey);
+          console.log(`::notice title=TikTok draft sent::${item.id} is in the TikTok inbox${item.type === 'reel' ? ' (paste the caption below before posting)' : ''}.`);
+          if (item.type === 'reel') console.log(`----- TikTok caption for ${item.id} -----\n${item.caption}\n----- end caption -----`);
+        } catch (e) {
+          console.log(`::warning title=TikTok draft failed::${item.id}: ${e.message}`);
+        }
+      }
     } catch (e) {
       failed++;
       console.log(`::error title=Instagram publish failed::${item.id}: ${e.message}`);

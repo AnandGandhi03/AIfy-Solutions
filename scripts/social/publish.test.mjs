@@ -109,3 +109,14 @@ describe('findInstagramId', () => {
     await expect(findInstagramId('EAAx', '', fetchImpl)).rejects.toThrow('no Facebook Page');
   });
 });
+
+it('tiktok mapping', async () => {
+  const { tiktokItem, sendTikTok } = await import('./publish.mjs');
+  expect(tiktokItem({ type: 'reel', video: 'https://aify.solutions/v.mp4', caption: 'x' })).toEqual({ type: 'video', url: 'https://aify.solutions/v.mp4' });
+  const c = tiktokItem({ type: 'carousel', images: ['https://aify.solutions/a.jpg'], caption: 'Start here. #AI\nmore' });
+  expect(c.type).toBe('photo'); expect(c.title).toBe('Start here.'); expect(c.urls.length).toBe(1);
+  const one = tiktokItem({ type: 'image', image: 'https://aify.solutions/b.jpg', caption: 'Hi' });
+  expect(one.urls).toEqual(['https://aify.solutions/b.jpg']);
+  let sent; const id = await sendTikTok({ type: 'image', image: 'https://aify.solutions/b.jpg', caption: 'Hi' }, 'k', async (u, i) => { sent = { u, i }; return { ok: true, json: async () => ({ publish_id: 'p1' }) }; });
+  expect(id).toBe('p1'); expect(sent.i.headers['x-publish-key']).toBe('k');
+});

@@ -53,6 +53,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          TIKTOK_PUBLISH_KEY: ${{ secrets.TIKTOK_PUBLISH_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
   refresh-token:
     if: ${{ github.event.schedule == '41 17 * * 1' }}
