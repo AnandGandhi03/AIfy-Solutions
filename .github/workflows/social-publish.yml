@@ -37,7 +37,7 @@ jobs:
           node -e '
             const q = require("./social/queue.json"), fs = require("fs");
             const urls = q.flatMap((i) => [i.image, i.video, ...(i.images ?? [])]).filter(Boolean);
-            const missing = urls.map((u) => u.replace("https://aify.solutions/", "public/")).filter((f) => !fs.existsSync(f));
+            const missing = urls.map((u) => u.replace(/^https:\/\/(aify\.solutions|deploy-preview-[0-9]+--aifysolutions\.netlify\.app)\//, "public/")).filter((f) => !fs.existsSync(f));
             if (missing.length) { console.log("Missing files: " + missing.join(", ")); process.exit(1); }
             console.log(urls.length + " media files found");'
   publish:

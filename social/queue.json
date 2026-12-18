@@ -52,9 +52,10 @@
     "id": "2026-12-18-reel-ify-night-shift",
     "at": "2026-12-18T08:00:00-07:00",
     "type": "reel",
-    "video": "https://aify.solutions/social/2026-12/reel-ify-night-shift.mp4",
+    "video": "https://deploy-preview-24--aifysolutions.netlify.app/social/2026-12/reel-ify-night-shift.mp4",
     "thumbOffsetMs": 3200,
-    "caption": "It's 9:45 PM. The salon's closed. The phone rings anyway.\n\nIfy picks up, books the client into tomorrow's 10 AM slot and texts them a confirmation. By morning it's all in the calendar, no voicemail to call back.\n\nThat's what an AI receptionist does for a small business: answers after-hours calls, books appointments and keeps new clients from hanging up.\n\nWe build Ify for salons, clinics, trades and restaurants in Surrey and across BC.\n\nComment IFY and we'll show you how it would answer your calls.\n\n#AIReceptionist #SmallBusiness #SurreyBC #SalonOwner"
+    "caption": "It's 9:45 PM. The salon's closed. The phone rings anyway.\n\nIfy picks up, books the client into tomorrow's 10 AM slot and texts them a confirmation. By morning it's all in the calendar, no voicemail to call back.\n\nThat's what an AI receptionist does for a small business: answers after-hours calls, books appointments and keeps new clients from hanging up.\n\nWe build Ify for salons, clinics, trades and restaurants in Surrey and across BC.\n\nComment IFY and we'll show you how it would answer your calls.\n\n#AIReceptionist #SmallBusiness #SurreyBC #SalonOwner",
+    "skipTikTok": true
   },
   {
     "id": "2026-12-21-reel-voicemail",
