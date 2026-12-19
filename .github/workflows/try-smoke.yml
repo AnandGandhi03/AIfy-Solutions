@@ -8,7 +8,7 @@ jobs:
     steps:
       - name: Wait for deploy preview, then learn and talk
         run: |
-          N=$(curl -s "https://api.github.com/repos/${{ github.repository }}/pulls?head=AnandGandhi03:try-ify" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d[0]['number'] if d else '')")
+          N=26
           B="https://deploy-preview-$N--aifysolutions.netlify.app"
           echo "preview $B"
           for i in $(seq 1 40); do c=$(curl -s -o /dev/null -w '%{http_code}' "$B/assets/try.js"); [ "$c" = 200 ] && break; sleep 15; done
