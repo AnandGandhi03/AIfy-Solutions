@@ -16,11 +16,18 @@ MON 8:00 AM  REEL      PROOF    #6 The Receipt      We ran 1,222 SEO checks on o
 WED 8:00 AM  CAROUSEL  TEACH    #11 Numbered w/ fav 5 things AI checks before it recommends a local business (#4: AI crawlers blocked)
 FRI 8:00 AM  REEL      OPINION  #2 Negative Command Stop sending missed calls to voicemail. Text them back.
 
+## Week of Dec 21 (planned Sat Dec 19)
+MON 8:00 AM  REEL      OPINION  #2 Negative Command Stop sending missed calls to voicemail (queued Dec 17, moved from Dec 18)
+WED 8:00 AM  CAROUSEL  TEACH    Closed for Christmas? Tell Google. 4 things to update before you lock up (get found)
+FRI 8:00 AM  IMAGE     TEACH    4 numbers to start 2027 with (know your numbers)
+No new reel this week: new videos need a sample approved by the owner first.
+
 STORIES: not queued (API can't post stories). Owner posts manually or skip.
 ENGAGE: needs the owner's list of 10 accounts (5 reach, 3 peers, 2 buyers).
 # Posted / queued
 - 2026-12 week 1: Meet Ify; 3 jobs carousel (missed-call text back, reminders, review requests); AI visibility
-- 2026-12 week 2: SEO receipt reel; 5 AI checks carousel; voicemail opinion reel
+- 2026-12 week 2 (all published): Dec 14 SEO receipt reel; Dec 16 5 AI checks carousel; Dec 18 Ify night-shift reel (Instagram only, TikTok skipped)
+- 2026-12-19 run, week 3 (queued): Dec 21 voicemail reel; Dec 23 holiday hours carousel; Dec 25 four numbers image (answer rate, booking rate, after-hours share, no-show rate)
 - Existing grid (before Dec): lead intake reel, HVAC after-hours reel, dealership missed calls carousel, Ify "Done!" reel, presenter intro reel, 4 old-brand posts (to archive)
 
 ## Rules for whoever makes next week's posts

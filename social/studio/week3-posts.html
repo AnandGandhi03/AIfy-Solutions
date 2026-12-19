@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Geist;font-weight:400;src:url(img/geist-sans-latin-400-normal.woff2)}
+@font-face{font-family:Geist;font-weight:500;src:url(img/geist-sans-latin-500-normal.woff2)}
+@font-face{font-family:Geist;font-weight:600;src:url(img/geist-sans-latin-600-normal.woff2)}
+@font-face{font-family:Geist;font-weight:700;src:url(img/geist-sans-latin-700-normal.woff2)}
+@font-face{font-family:GeistMono;font-weight:400;src:url(img/geist-mono-latin-400-normal.woff2)}
+@font-face{font-family:GeistMono;font-weight:500;src:url(img/geist-mono-latin-500-normal.woff2)}
+:root{--ink:#0A0A0A;--muted:#5C5C5C;--line:#E4E4E1;--soft:#F5F5F3;--blue:#1F5BFF}
+*{box-sizing:border-box;margin:0}
+body{background:#ddd;font-family:Geist,sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1350px;background:#fff;position:relative;overflow:hidden;padding:88px 88px 0;display:flex;flex-direction:column;margin:0 0 40px}
+.slide.dark{background:var(--ink);color:#fff}
+.kick{font-family:GeistMono;font-size:26px;color:var(--muted);letter-spacing:.02em}
+.dark .kick{color:#9A9AA0}
+h1{font-size:112px;line-height:.98;font-weight:600;letter-spacing:-.045em}
+h2{font-size:88px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.lead{font-size:40px;line-height:1.35;color:var(--muted);letter-spacing:-.01em}
+.dark .lead{color:#B4B4B8}
+.foot{position:absolute;left:88px;right:88px;bottom:72px;display:flex;align-items:center;justify-content:space-between;font-size:28px;color:var(--muted)}
+.dark .foot{color:#B4B4B8}
+.foot img{height:54px}
+.blue{color:var(--blue)}
+.num{font-family:GeistMono;font-size:30px;color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:14px;font-size:28px;padding:14px 26px;border-radius:999px;background:var(--soft)}
+.dot{width:14px;height:14px;border-radius:99px;background:var(--blue)}
+.ify{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.12))}
+.card{background:var(--soft);border-radius:36px;padding:40px 44px}
+.bubble{border-radius:32px;padding:34px 40px;font-size:40px;line-height:1.35}
+.slide .card{margin-top:96px!important;padding:52px 52px;gap:30px!important}
+.bar{height:26px;border-radius:13px;background:#D9D9D5}
+.pager{position:absolute;right:88px;top:92px;font-family:GeistMono;font-size:26px;color:var(--muted)}
+</style><style>
+.reel{width:1080px;height:1920px;padding:120px 88px 0}
+.reel .foot{bottom:110px}
+.huge{font-size:300px;font-weight:600;letter-spacing:-.06em;line-height:.9}
+.code{font-family:GeistMono;font-size:34px;line-height:1.6;background:#0A0A0A;color:#E6E6E6;border-radius:28px;padding:40px 44px}
+.strike{color:#FF6B5B}
+.endcard{align-items:center;justify-content:center;text-align:center}
+.endcard img{height:150px}
+.list li{font-size:40px;line-height:1.35;margin:0 0 22px;color:#2B2B2B}
+.safe{position:absolute;left:0;right:0;height:1px}
+</style><style>
+.sheet{background:var(--soft);border-radius:36px;padding:20px 52px;margin-top:64px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:42px;padding:34px 0;border-bottom:2px solid var(--line);letter-spacing:-.01em}
+.row:last-child{border-bottom:0}
+.row b{font-weight:600}.row .m{color:var(--muted)}
+.tick{width:60px;height:60px;border-radius:99px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.tag{font-family:GeistMono;font-size:28px;color:var(--muted);padding:28px 0 6px}
+.recap{display:flex;align-items:center;gap:34px;font-size:48px;font-weight:500;letter-spacing:-.02em;padding:34px 0;border-bottom:2px solid var(--line)}
+.recap:last-child{border-bottom:0}
+.stat{padding:30px 0;border-bottom:2px solid #2A2A2D;display:flex;gap:40px;align-items:baseline}
+.stat:last-child{border:0}.stat b{font-size:42px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;width:350px;flex:none}.stat span{font-size:35px;line-height:1.3;color:#B4B4B8}
+</style></head><body>
+<section class="slide" id="h1"><span class="kick">Holiday hours</span><h1 style="margin-top:56px;font-size:128px">Closed for Christmas?<br>Tell Google.</h1><p class="lead" style="margin-top:44px;max-width:520px;font-size:44px">Four things to update before you lock up.</p><img class="ify" src="img/ify-wave.webp" style="right:70px;bottom:150px;height:600px"><div class="foot"><img src="img/aify-logo.svg"><span>Swipe →</span></div></section>
+<section class="slide" id="h2"><span class="kick">Why it matters</span><h2 style="margin-top:56px;font-size:96px">Google says open. Your door says closed.</h2><p class="lead" style="margin-top:36px;max-width:880px">Wrong hours are one of the fastest ways to lose a customer's trust.</p><div class="sheet"><div class="tag">Friday, Dec 25</div><div class="row"><b>On Google</b><span style="color:#137333;font-weight:600">Open until 6 PM</span></div><div class="row"><b>On your door</b><span style="color:#D93025;font-weight:600">Closed</span></div></div><div class="foot"><img src="img/aify-logo.svg"><span>@aifysolutions</span></div></section>
+<section class="slide" id="h3"><span class="pager">1 / 4</span><span class="num">01</span><h2 style="margin-top:28px">Your Google holiday hours</h2><p class="lead" style="margin-top:32px;max-width:880px">Set them in your Google Business Profile, one date at a time. Include the short days.</p><div class="sheet"><div class="tag">Example</div><div class="row"><b>Thu, Dec 24</b><span class="m">9 AM to 1 PM</span></div><div class="row"><b>Fri, Dec 25</b><span class="m">Closed</span></div><div class="row"><b>Sat, Dec 26</b><span class="m">Closed</span></div><div class="row"><b>Fri, Jan 1</b><span class="m">Closed</span></div></div><div class="foot"><img src="img/aify-logo.svg"><span>@aifysolutions</span></div></section>
+<section class="slide" id="h4"><span class="pager">2 / 4</span><span class="num">02</span><h2 style="margin-top:28px">The same hours everywhere</h2><p class="lead" style="margin-top:32px;max-width:880px">Customers don't only look at Google. Your other listings should match it exactly.</p><div class="sheet"><div class="row"><b>Your website</b><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span></div><div class="row"><b>Facebook</b><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span></div><div class="row"><b>Apple Maps</b><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span></div><div class="row"><b>Bing Places</b><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span></div></div><div class="foot"><img src="img/aify-logo.svg"><span>@aifysolutions</span></div></section>
+<section class="slide" id="h5"><span class="pager">3 / 4</span><span class="num">03</span><h2 style="margin-top:28px">What callers hear</h2><p class="lead" style="margin-top:32px;max-width:880px">The phone still rings while you're off. Say when you're back, and give people a way to book.</p><div class="card" style="display:flex;flex-direction:column"><div class="kick" style="font-size:28px">Example greeting</div><div class="bubble" style="background:var(--blue);color:#fff;font-size:46px">"We're closed until Monday, December 28. Want to book a time for when we're back?"</div></div><img class="ify" src="img/ify-call.webp" style="right:80px;bottom:140px;height:290px"><div class="foot"><img src="img/aify-logo.svg"><span>@aifysolutions</span></div></section>
+<section class="slide" id="h6"><span class="pager">4 / 4</span><span class="num">04</span><h2 style="margin-top:28px">Your booking calendar</h2><p class="lead" style="margin-top:32px;max-width:880px">Block the days you're away so nobody books a locked door. Then open up your first week back.</p><div class="sheet"><div class="tag">Example</div><div class="row"><b>Dec 25 to 27</b><span class="m">Blocked</span></div><div class="row"><b>Mon, Dec 28</b><span class="blue">Open for booking</span></div><div class="row"><b>Tue, Dec 29</b><span class="blue">Open for booking</span></div><div class="row"><b>Fri, Jan 1</b><span class="m">Blocked</span></div></div><div class="foot"><img src="img/aify-logo.svg"><span>@aifysolutions</span></div></section>
+<section class="slide" id="h7"><span class="kick">Save this one</span><h2 style="margin-top:56px;font-size:104px">Before you lock up</h2><div style="margin-top:48px"><div class="recap"><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span>Holiday hours on Google</div><div class="recap"><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span>Same hours on every listing</div><div class="recap"><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span>A greeting with your return date</div><div class="recap"><span class="tick"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l7 7L26 9"/></svg></span>Days off blocked in your calendar</div></div><p class="lead" style="margin-top:44px;max-width:640px">Works for every long weekend, too.</p><img class="ify" src="img/ify-joy.webp" style="right:80px;bottom:150px;height:290px"><div class="foot"><img src="img/aify-logo.svg"><span>aify.solutions</span></div></section>
+<section class="slide dark" id="n1"><span class="kick">Know your numbers</span><h1 style="margin-top:48px;font-size:112px">4 numbers to start 2027 with.</h1><div style="margin-top:56px"><div class="stat"><b>Answer rate</b><span>How many calls and chats get a real reply?</span></div><div class="stat"><b>Booking rate</b><span>Of people who wanted a time, how many got one?</span></div><div class="stat"><b>After-hours share</b><span>How many enquiries come in while you're closed?</span></div><div class="stat"><b>No-show rate</b><span>How many people book, then never arrive?</span></div></div><div class="foot"><img src="img/aify-logo-reversed.svg"><span>aify.solutions</span></div></section>
+</body></html>
