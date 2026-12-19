@@ -6,14 +6,30 @@ export const config = { path: "/api/tts" };
 
 const VOICE_STYLE = "Warm, friendly and upbeat front-desk receptionist at a small Canadian business. Natural pace, light smile in the voice, clear and relaxed. Never robotic.";
 
+const OPENAI_MODELS = () => (process.env.TTS_OPENAI_MODEL || "gpt-4o-mini-tts,gpt-4o-mini-tts-2025-12-15,gpt-4o-mini-tts-2025-03-20,tts-1-hd,tts-1").split(",");
+const GEMINI_MODELS = () => (process.env.TTS_GEMINI_MODEL || "gemini-2.5-flash-preview-tts,gemini-2.5-flash-tts,gemini-2.5-pro-preview-tts,gemini-2.5-pro-tts,gemini-3-flash-tts").split(",");
+let good = { openai: null, gemini: null };
+async function firstWorking(kind, list, fn) {
+  if (good[kind]) { const r = await fn(good[kind]); if (r) return r; good[kind] = null; }
+  for (const m of list) { const r = await fn(m.trim()); if (r) { good[kind] = m.trim(); console.log(`tts ${kind} model ${m}`); return r; } }
+  return null;
+}
 async function openaiTts(text) {
-  const key = process.env.OPENAI_API_KEY; if (!key) return null;
+  if (!process.env.OPENAI_API_KEY) return null;
+  return firstWorking("openai", OPENAI_MODELS(), (m) => openaiTtsModel(text, m));
+}
+async function geminiTts(text) {
+  if (!(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)) return null;
+  return firstWorking("gemini", GEMINI_MODELS(), (m) => geminiTtsModel(text, m));
+}
+async function openaiTtsModel(text, model) {
+  const key = process.env.OPENAI_API_KEY;
   const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");
   const r = await fetch(`${base}/audio/speech`, {
     method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.TTS_OPENAI_MODEL || "gpt-4o-mini-tts", voice: process.env.TTS_OPENAI_VOICE || "coral", input: text, instructions: VOICE_STYLE, response_format: "mp3" }),
+    body: JSON.stringify({ model, voice: process.env.TTS_OPENAI_VOICE || "coral", input: text, ...(model.startsWith("tts-1") ? {} : { instructions: VOICE_STYLE }), response_format: "mp3" }),
   });
-  if (!r.ok) { console.warn("openai tts", r.status, (await r.text().catch(() => "")).slice(0, 300)); return null; }
+  if (!r.ok) { console.warn("openai tts", model, r.status, (await r.text().catch(() => "")).slice(0, 300)); return null; }
   return { type: "audio/mpeg", body: new Uint8Array(await r.arrayBuffer()) };
 }
 
@@ -24,10 +40,9 @@ function wav(pcm, rate = 24000) {
   h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(pcm.length, 40);
   return Buffer.concat([h, pcm]);
 }
-async function geminiTts(text) {
-  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY; if (!key) return null;
+async function geminiTtsModel(text, model) {
+  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   const base = (process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/+$/, "");
-  const model = process.env.TTS_GEMINI_MODEL || "gemini-2.5-flash-preview-tts";
   const r = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
     method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
     body: JSON.stringify({
@@ -35,7 +50,7 @@ async function geminiTts(text) {
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: process.env.TTS_GEMINI_VOICE || "Aoede" } } } },
     }),
   });
-  if (!r.ok) { console.warn("gemini tts", r.status, (await r.text().catch(() => "")).slice(0, 300)); return null; }
+  if (!r.ok) { console.warn("gemini tts", model, r.status, (await r.text().catch(() => "")).slice(0, 300)); return null; }
   const j = await r.json();
   const part = j?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
   if (!part) return null;
