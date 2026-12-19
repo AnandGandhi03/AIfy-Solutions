@@ -61,7 +61,7 @@ async function geminiTtsModel(text, model) {
 export default async (req) => {
   const origin = req.headers.get("origin") || ""; const cors = corsHeaders(origin);
   const early = guard(req, { needsKey: false }); if (early) return early;
-  if (req.method === "GET") return json({ openai: Boolean(process.env.OPENAI_API_KEY), gemini: Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY) }, 200, cors);
+  if (req.method === "GET") return json({ v: 2, openai: Boolean(process.env.OPENAI_API_KEY), gemini: Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY), good }, 200, cors);
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, cors);
   let body; try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400, cors); }
   const text = String(body?.text || "").replace(/\s+/g, " ").trim().slice(0, 500);
