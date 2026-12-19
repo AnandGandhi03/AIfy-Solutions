@@ -299,20 +299,50 @@
     for (var i = 0; i < pref.length; i++) for (var j = 0; j < vs.length; j++) if (vs[j].name.indexOf(pref[i]) >= 0) return vs[j];
     return vs[0] || null;
   }
-  function unlockSpeech() { if (synth) { try { synth.cancel(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} } }
-  function speak(text, isWhole) {
-    if (!synth || !text) { return; }
+  // Natural voice: Ify's lines are voiced by /api/tts and played in order through Web Audio.
+  // If the voice service isn't available, it falls back to the browser's built-in voice.
+  var ac = null, ttsOff = false, playChain = Promise.resolve(), playing = null, speechGen = 0;
+  function unlockSpeech() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    try { if (!ac && AC) ac = new AC(); if (ac && ac.state === "suspended") ac.resume(); if (ac) { var b = ac.createBuffer(1, 1, 22050), src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(0); } } catch (e) { ac = null; }
+    if (!ac) ttsOff = true;
+    if (synth) { try { synth.cancel(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
+  }
+  function synthSpeak(text, done) {
+    if (!synth) { setTimeout(done, 300); return; }
     var u = new SpeechSynthesisUtterance(text);
     var v = pickVoice(); if (v) u.voice = v; u.rate = 1.04; u.pitch = 1;
-    speakQueue++; callEl.classList.remove("dm-listening");
-    // Some browsers never fire onend; never let the call stall waiting for it.
-    speechDeadline = Math.max(speechDeadline, Date.now()) + 900 + text.length * 80;
-    u.onend = u.onerror = function () { speakQueue = Math.max(0, speakQueue - 1); if (!speakQueue) drain(); };
+    var fired = false; var fin = function () { if (!fired) { fired = true; done(); } };
+    u.onend = u.onerror = fin; setTimeout(fin, 1500 + text.length * 90);
     synth.speak(u);
   }
-  function stopSpeaking() { if (synth) { try { synth.cancel(); } catch (e) {} } speakQueue = 0; drain(); }
+  function fetchVoice(text) {
+    return fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text }) })
+      .then(function (r) { if (!r.ok) throw new Error("tts_" + r.status); return r.arrayBuffer(); })
+      .then(function (buf) { return new Promise(function (res, rej) { var p = ac.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); });
+  }
+  function speak(text, isWhole) {
+    if (!text) return;
+    speakQueue++; callEl.classList.remove("dm-listening");
+    // Never let the call stall waiting for audio.
+    speechDeadline = Math.max(speechDeadline, Date.now()) + 5000 + text.length * 90;
+    var gen = speechGen;
+    var audio = ttsOff ? null : fetchVoice(text).catch(function () { ttsOff = true; return null; });
+    playChain = playChain.then(function () {
+      if (gen !== speechGen) return;
+      return Promise.resolve(audio).then(function (buf) {
+        if (gen !== speechGen) return;
+        if (!buf) return new Promise(function (res) { synthSpeak(text, res); });
+        return new Promise(function (res) {
+          try { var src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); playing = src; src.onended = function () { playing = null; res(); }; src.start(0); setTimeout(res, buf.duration * 1000 + 800); }
+          catch (e) { synthSpeak(text, res); }
+        });
+      });
+    }).then(function () { speakQueue = Math.max(0, speakQueue - 1); if (!speakQueue) drain(); });
+  }
+  function stopSpeaking() { speechGen++; try { if (playing) playing.stop(); } catch (e) {} playing = null; playChain = Promise.resolve(); if (synth) { try { synth.cancel(); } catch (e) {} } speakQueue = 0; drain(); }
   function afterSpeech(fn) {
-    if (!synth || (!speakQueue && !synth.speaking && !synth.pending)) { setTimeout(fn, 250); return; }
+    if (!speakQueue && !(synth && (synth.speaking || synth.pending))) { setTimeout(fn, 250); return; }
     speechWaiters.push(fn);
     clearTimeout(deadlineTimer);
     deadlineTimer = setTimeout(function () { if (speechWaiters.length) { speakQueue = 0; drain(); } }, Math.max(0, speechDeadline - Date.now()) + 300);
