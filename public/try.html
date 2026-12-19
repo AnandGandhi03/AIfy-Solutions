@@ -101,7 +101,9 @@ body{margin:0}
 .aify-links{display:flex}
 .aify-menu{display:none}
 @media (max-width: 760px){.aify-links{display:none}.aify-menu{display:inline-flex}}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}
+@media (max-width:560px){.try-form{flex-direction:column;align-items:stretch!important;border-radius:24px!important;padding:8px!important;gap:8px!important}.try-url{padding:14px 14px!important;font-size:17px}.try-go{width:100%}}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AIfy Solutions", "url": "https://aify.solutions", "email": "info@aify.solutions", "logo": "https://aify.solutions/assets/aify-logo.svg", "address": {"@type": "PostalAddress", "addressLocality": "Surrey", "addressRegion": "BC", "addressCountry": "CA"}}</script>
 </head>
 <body data-agent-compact>
@@ -132,10 +134,10 @@ body{margin:0}
 <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: #5C5C5C"><span class="aify-live" style="width: 8px; height: 8px; border-radius: 999px; background: #1F5BFF"></span>Live demo · built from your website</span>
 <h1 style="margin: 0; font-size: clamp(40px, 6vw, 80px); line-height: 1.0; font-weight: 600; letter-spacing: -0.045em; max-width: 980px">Hear Ify answer your phone.</h1>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #5C5C5C; max-width: 760px">Paste your website. In about 20 seconds Ify reads it, learns your services and hours, then picks up a call as your receptionist. Talk to it like one of your customers would.</p>
-<form data-try-form style="display: flex; gap: 8px; align-items: center; max-width: 680px; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 999px; padding: 6px 6px 6px 22px; box-shadow: 0 18px 40px -24px rgba(10,10,10,.25)">
+<form data-try-form class="try-form" style="display: flex; gap: 8px; align-items: center; max-width: 680px; background: #FFFFFF; border: 1px solid #E4E4E1; border-radius: 999px; padding: 6px 6px 6px 22px; box-shadow: 0 18px 40px -24px rgba(10,10,10,.25)">
 <label for="try-url" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your website address</label>
-<input id="try-url" data-try-url type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" required maxlength="300" placeholder="yourbusiness.com" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #0A0A0A; font-size: 17px; padding: 12px 0; outline: none">
-<button type="submit" data-try-go class="dm-btn" style="flex: none; background: #1F5BFF; color: #FFFFFF; min-height: 48px; padding: 0 22px; font-weight: 600">Build my receptionist</button>
+<input id="try-url" class="try-url" data-try-url type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" required maxlength="300" placeholder="yourbusiness.com" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #0A0A0A; font-size: 17px; padding: 12px 0; outline: none">
+<button type="submit" data-try-go class="dm-btn try-go" style="flex: none; background: #1F5BFF; color: #FFFFFF; min-height: 48px; padding: 0 22px; font-weight: 600">Build my receptionist</button>
 </form>
 <p data-try-msg role="status" style="margin: 0; font-size: 14px; color: #5C5C5C">Free, no sign-up. Ify only reads your public pages. No website? <a href="/demo">Try our sample business instead</a>.</p>
 <ol data-try-progress hidden style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: #5C5C5C">
@@ -201,7 +203,6 @@ body{margin:0}
 <div class="dm-card dm-example" data-demo-example>
 <div class="dm-card-h"><span>Example</span><span class="dm-tag">Text message</span></div>
 <div class="dm-sms" data-try-sms-example>Your business: you're booked tomorrow at 10:00 AM. Reply C to change.</div>
-</div>
 </div>
 </div>
 </div>
