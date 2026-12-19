@@ -50,11 +50,33 @@ export function parseJson(text) {
   return JSON.parse(s.slice(a, b + 1));
 }
 
+const STR = { type: "string" };
+const PROFILE_TOOL = {
+  name: "save_profile",
+  description: "Save the business profile extracted from the website.",
+  input_schema: {
+    type: "object",
+    properties: {
+      business_name: STR, business_type: STR, location: STR, address: STR, phone: STR, hours: STR,
+      services: { type: "array", items: { type: "object", properties: { name: STR, price: STR, duration: STR }, required: ["name"] } },
+      booking: STR, booking_noun: STR,
+      policies: { type: "array", items: STR },
+      faq: { type: "array", items: { type: "object", properties: { q: STR, a: STR }, required: ["q", "a"] } },
+      sample_questions: { type: "array", items: STR },
+      enough: { type: "boolean" },
+    },
+    required: ["business_name", "business_type", "booking_noun", "sample_questions", "enough"],
+  },
+};
+
 export async function buildProfile(site, { model } = {}) {
   const { content } = await streamTurn({
-    system: SYSTEM, model: model || process.env.TRY_MODEL || "claude-haiku-5-5", maxTokens: 1400,
+    system: SYSTEM + "\n\nCall save_profile with the profile instead of writing JSON.", model: model || process.env.TRY_MODEL || "claude-haiku-5-5", maxTokens: 2000,
+    tools: [PROFILE_TOOL], toolChoice: { type: "tool", name: "save_profile" },
     messages: [{ role: "user", content: `Website: ${site.url}\n\n<website_text>\n${site.text}\n</website_text>` }],
   });
+  const call = content.find((b) => b.type === "tool_use" && b.name === "save_profile");
+  if (call && call.input && Object.keys(call.input).length) return cleanProfile(call.input, site.host);
   const text = content.filter((b) => b.type === "text").map((b) => b.text).join("");
   return cleanProfile(parseJson(text), site.host);
 }
