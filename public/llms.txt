@@ -6,6 +6,7 @@ AIfy Solutions is a company based in Surrey, BC. Contact: info@aify.solutions. B
 ## Key pages
 - [Solutions](https://aify.solutions/solutions): Overview of the six things AIfy builds.
 - [AI receptionists](https://aify.solutions/ai-receptionist): AI that answers calls and website chats around the clock, books appointments and hands off to a person.
+- [Try Ify with your website](https://aify.solutions/try): Paste a business website and hear AIfy's AI receptionist answer a demo call as that business.
 - [Workflow automation](https://aify.solutions/workflow-automation): Follow-ups, data entry, invoicing and reminders connected to the tools a business already uses.
 - [GEO / AEO and local SEO](https://aify.solutions/geo-aeo-local-seo): Getting found in Google Search, Google Maps and AI assistants such as ChatGPT, Perplexity and Gemini.
 - [Websites and analytics](https://aify.solutions/websites-and-analytics): Fast, mobile-first websites with booking and lead capture, plus dashboards and weekly summaries.
