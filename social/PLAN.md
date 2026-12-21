@@ -30,6 +30,52 @@ ENGAGE: needs the owner's list of 10 accounts (5 reach, 3 peers, 2 buyers).
 - 2026-12-19 run, week 3 (queued): Dec 21 voicemail reel; Dec 23 holiday hours carousel; Dec 25 four numbers image (answer rate, booking rate, after-hours share, no-show rate)
 - Existing grid (before Dec): lead intake reel, HVAC after-hours reel, dealership missed calls carousel, Ify "Done!" reel, presenter intro reel, 4 old-brand posts (to archive)
 
+## Growth system (from Dec 21; every post must follow this)
+
+Promise: every post shows one real job a small business can hand to AI, with Ify doing it on screen.
+Identity line: "The Surrey company whose AI, Ify, answers your calls and does your admin while you sleep."
+Series: "Ify's Night Shift" (curiosity, main series), "You're losing customers at 9 PM" (tension, pain posts), "Hand it to Ify" (mastery, how-to carousels). Rotate: 2 Night Shift, 1 other per week.
+
+Page rules
+1. One specific job per post (a call, a reminder, a review request, a website fix), never "AI in general".
+2. Open on the moment it hurts, with a time stamp or a ringing phone, and Ify or the stakes visible in the first second.
+3. Show the AI doing the job: split screen (top: phone/app screen doing the work, bottom: Ify or the AIfy avatar).
+4. Real small-business settings in Surrey/BC: salons, clinics, trades, restaurants.
+5. One ask with one keyword (comment WORD); someone replies within the first hour.
+6. End card: AIfy logo, aify.solutions, info@aify.solutions. No button CTA.
+7. No invented stats or results. Example numbers say "Example". Sourced facts name the source.
+8. White/black/#1F5BFF, Geist. Ify always matches the reference design.
+
+Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
+- 0-3 s: the payoff stakes on screen (time stamp, ringing phone, the cost) + a hook under 8 words.
+- 3-8 s: open loop ("watch what happens to this call").
+- ~12 s: re-hook with a count ("three things Ify did next").
+- ~25 s: reveal the result (booked, paid, reviewed).
+- last 8 s: close every loop, keyword ask, tease the next post ("Next: Ify vs a 2 AM burst pipe").
+Most faceless pages explain instead of showing; our fix is the split screen with the work happening.
+
+Pre-post checklist (fail any = don't post)
+- Hook: stakes or Ify visible in 1 s, spoken/written hook under 8 words. PASS/FAIL
+- Payoff: a viewer can name the one job Ify did. PASS/FAIL
+- Pacing: no shot static longer than 3 s; captions on every line. PASS/FAIL
+- Proof: the screen shows the AI doing it, not just talking about it. PASS/FAIL
+- Claims: nothing invented; examples labelled. PASS/FAIL
+- Ask: exactly one keyword ask, plus the end card. PASS/FAIL
+
+Reusable script prompt
+"Write a 35-45 second Reel script for AIfy Solutions (Surrey, BC) in the 'Ify's Night Shift' format on this job: [JOB] for a [BUSINESS TYPE].
+Clean narration only, every sentence ready for an AI voice; no headers or stage directions.
+Open on the moment it hurts with a time and place, under 8 words.
+Open a loop in the next line, re-hook around 12 s with a count, reveal the result around 25 s.
+Close every loop, then one keyword ask: 'Comment [WORD] and...'. End by teasing the next job.
+No invented stats; plain words; no em dashes; AIfy is a company, never an agency."
+
+Weekly batch (owner time 30-60 min/day max)
+- Saturday weekly run (automatic): plan 3 posts, write scripts, build screens and captions, queue them.
+- Owner, once a week (~45 min): generate the week's Veo/HeyGen clips in one sitting from the prompts the run sends.
+- Owner, daily (~10 min): reply to keyword comments and DMs.
+Email list: every keyword reply links to aify.solutions (free lead magnet "The After-Hours Playbook: 10 jobs to hand to AI this week"), collected through the site's lead form.
+
 ## Rules for whoever makes next week's posts
 
 - TikTok (from Dec 11): every published Instagram post also goes to AIfy's TikTok inbox as a draft (scripts/social/publish.mjs, needs secret TIKTOK_PUBLISH_KEY). Reels arrive without a caption: the log prints it between "----- TikTok caption" and "----- end caption -----". Each post-time reminder must send Anand the Instagram link, confirm the TikTok draft, and for Reels include that caption so he can paste it before tapping Post. Make Reels work on TikTok too: 9:16, hook in the first second, no Instagram-only wording. The TikTok connection expires 2027-06-09; remind Anand in late May 2027 to reopen https://aify.solutions/api/tiktok/login.
