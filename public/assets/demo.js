@@ -302,8 +302,18 @@
   function pickVoice() {
     if (!synth) return null;
     var vs = synth.getVoices().filter(function (v) { return /^en(-|_)/i.test(v.lang); });
-    var pref = ["Google US English", "Samantha", "Microsoft Aria Online", "Microsoft Jenny Online", "Microsoft Aria", "Ava", "Allison", "Karen", "Google UK English Female"];
-    for (var i = 0; i < pref.length; i++) for (var j = 0; j < vs.length; j++) if (vs[j].name.indexOf(pref[i]) >= 0) return vs[j];
+    // Best built-in voices first: downloaded "Premium"/"Enhanced" voices on Apple, "Natural"/"Neural"/"Online" on Edge and Windows, Google voices on Chrome.
+    function score(v) {
+      var n = v.name, s = 0;
+      if (/premium/i.test(n)) s += 60; else if (/enhanced/i.test(n)) s += 50;
+      if (/natural|neural/i.test(n)) s += 55; if (/online/i.test(n)) s += 20;
+      if (/^Google/.test(n)) s += 30;
+      if (/Ava|Zoe|Allison|Samantha|Aria|Jenny|Emma|Serena|Evan|Nathan/.test(n)) s += 10;
+      if (/en(-|_)(US|CA)/i.test(v.lang)) s += 5;
+      if (/Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/.test(n)) s -= 100;
+      return s;
+    }
+    vs.sort(function (a, b) { return score(b) - score(a); });
     return vs[0] || null;
   }
   function unlockSpeech() { if (synth) { try { synth.cancel(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} } }
