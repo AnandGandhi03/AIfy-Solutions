@@ -31,7 +31,7 @@ async function openaiTts(text) {
   return firstWorking("openai", OPENAI_MODELS(), (m) => openaiTtsModel(text, m));
 }
 async function geminiTts(text) {
-  if (!(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)) return null;
+  if (!(process.env.GOOGLE_TTS_API_KEY || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)) return null;
   return firstWorking("gemini", GEMINI_MODELS(), (m) => geminiTtsModel(text, m));
 }
 async function openaiTtsModel(text, model) {
@@ -53,8 +53,11 @@ function wav(pcm, rate = 24000) {
   return Buffer.concat([h, pcm]);
 }
 async function geminiTtsModel(text, model) {
-  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-  const base = (process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/+$/, "");
+  // GOOGLE_TTS_API_KEY is the owner's own Google AI Studio key and always goes straight to Google
+  // (the Netlify AI Gateway's injected Gemini key has no voice models).
+  const own = process.env.GOOGLE_TTS_API_KEY;
+  const key = own || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  const base = (own ? "https://generativelanguage.googleapis.com" : (process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com")).replace(/\/+$/, "");
   const r = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
     method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
     body: JSON.stringify({
@@ -73,10 +76,10 @@ async function geminiTtsModel(text, model) {
 export default async (req) => {
   const origin = req.headers.get("origin") || ""; const cors = corsHeaders(origin);
   const early = guard(req, { needsKey: false }); if (early) return early;
-  if (req.method === "GET") return json({ v: 3, elevenlabs: Boolean(process.env.ELEVENLABS_API_KEY), openai: Boolean(process.env.OPENAI_API_KEY), gemini: Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY), good }, 200, cors);
+  if (req.method === "GET") return json({ v: 3, elevenlabs: Boolean(process.env.ELEVENLABS_API_KEY), openai: Boolean(process.env.OPENAI_API_KEY), gemini: Boolean(process.env.GOOGLE_TTS_API_KEY || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY), googleOwnKey: Boolean(process.env.GOOGLE_TTS_API_KEY), good }, 200, cors);
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, cors);
   let body; try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400, cors); }
-  const text = String(body?.text || "").replace(/\s+/g, " ").trim().slice(0, 500);
+  const text = String(body?.text || "").replace(/\s+/g, " ").trim().slice(0, 500).replace(/AIfy/g, "A.I.-fy");
   if (!text) return json({ error: "no_text" }, 400, cors);
   const limited = await dailyLimit(req, "tts", Number(process.env.TTS_DAILY_LIMIT || 400), cors); if (limited) return limited;
   const order = (process.env.TTS_PROVIDER || "elevenlabs,openai,gemini").split(",");
