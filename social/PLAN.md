@@ -45,6 +45,7 @@ Page rules
 6. End card: AIfy logo, aify.solutions, info@aify.solutions. No button CTA.
 7. No invented stats or results. Example numbers say "Example". Sourced facts name the source.
 8. White/black/#1F5BFF, Geist. Ify always matches the reference design.
+9. Ify is in every Reel, photo and carousel (cover and last slide at least). Use the premium felt Ify (social/studio/img/ify-felt.png, transparent; ify-felt-m.png mirrored) on stills, and photoreal Veo Ify in Reels. Look: studio-lit collectible toy, felt texture, lots of white space.
 
 Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
 - 0-3 s: the payoff stakes on screen (time stamp, ringing phone, the cost) + a hook under 8 words.
