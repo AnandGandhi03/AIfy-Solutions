@@ -53,7 +53,7 @@ Page rules
 13. Keyword asks use IFY ("Comment IFY"), never "Comment DM". Up to 5 specific hashtags (Instagram's cap): trade or audience first, then topic, then SurreyBC.
 Schedule note: Night Shift "burst pipe" (Ep 2) moves to Mon Jan 4 with Ify's voice; still needs its ending.
 
-Weeks already planned (the Saturday run must not add posts here): Dec 28 carousel, Dec 30 Reel, Jan 1 image are queued. Mon Jan 4 is held for the Night Shift burst pipe Reel. The Dec 26 run should check last week, then plan Jan 6 and Jan 8 only.
+Weeks already planned (the Saturday run must not add posts here): Dec 28 carousel, Dec 30 Reel, Jan 1 image are queued. Jan 4, 6, 8, 11, 13 and 15 are held for six finished Ify Reels (pipe, clinic, food, auto, shop, site; captions in social/studio/ify-rig/captions) waiting for the owner's OK. The Dec 26 run should only check last week and must not queue posts for those dates.
 
 Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
 - 0-3 s: the payoff stakes on screen (time stamp, ringing phone, the cost) + a hook under 8 words.
