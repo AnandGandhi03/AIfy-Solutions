@@ -319,7 +319,7 @@
   function unlockSpeech() { if (synth) { try { synth.cancel(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} } }
   function speak(text, isWhole) {
     if (!synth || !text) { return; }
-    var u = new SpeechSynthesisUtterance(text.replace(/\bHL-(\d)/g, "H L $1"));
+    var u = new SpeechSynthesisUtterance(text.replace(/\bHL-(\d)/g, "H L $1").replace(/AIfy/g, "A.I.-fy").replace(/\bIfy\b/g, "Eye-fee"));
     var v = pickVoice(); if (v) u.voice = v; u.rate = 1.04; u.pitch = 1;
     speakQueue++; callEl.classList.remove("dm-listening");
     // Some browsers never fire onend; never let the call stall waiting for it.

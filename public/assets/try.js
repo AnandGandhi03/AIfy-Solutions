@@ -320,7 +320,7 @@
   }
   function synthSpeak(text, done) {
     if (!synth) { setTimeout(done, 300); return; }
-    var u = new SpeechSynthesisUtterance(String(text).replace(/AIfy/g, "A.I.-fy"));
+    var u = new SpeechSynthesisUtterance(String(text).replace(/AIfy/g, "A.I.-fy").replace(/\bIfy\b/g, "Eye-fee"));
     var v = pickVoice(); if (v) u.voice = v; u.rate = 1.04; u.pitch = 1;
     var fired = false; var fin = function () { if (!fired) { fired = true; done(); } };
     u.onend = u.onerror = fin; setTimeout(fin, 1500 + text.length * 90);
