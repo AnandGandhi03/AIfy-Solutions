@@ -1,4 +1,6 @@
 import cv2, numpy as np, sys, os
+from lips import Mouth
+LO=np.zeros(9);LW=np.ones(9)
 FPS=30
 sm=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1))
 def rot(px,py,cx,cy,deg):
@@ -74,14 +76,14 @@ def scene_layers():
 class Scene:
     def __init__(s):
         s.plate,m=scene_layers();Y=np.arange(SH)[:,None];s.m=m
-        s.rig=Rig(SC);s.eyes=[Eye(S,474,1100,63,78,(570,970),13),Eye(S,798,1160,77,78,(570,970),13)]
+        s.rig=Rig(SC);s.mouth=Mouth(S,'scene');s.eyes=[Eye(S,474,1100,63,78,(570,970),13),Eye(S,798,1160,77,78,(570,970),13)]
         s.X,s.Y=np.meshgrid(np.arange(0,SW+4,4,dtype=np.float32),np.arange(0,SH+4,4,dtype=np.float32))
         yy,xx=np.mgrid[0:220,0:220].astype(np.float32);s.gl=np.clip(1-np.hypot(xx-110,yy-110)/110,0,1)**2.2
     def frame(s,t,q):
         img=S.copy()
         for (x,y) in ((458,652),(1050,718)):
             r=img[y-110:y+110,x-110:x+110].astype(np.float32);g=s.gl[:r.shape[0],:r.shape[1],None]*q['gl']*np.array([255,170,60],np.float32);img[y-110:y+110,x-110:x+110]=(255-(255-r)*(255-g)/255).astype(np.uint8)
-        s.eyes[0].draw(img,q['bl']);s.eyes[1].draw(img,q['br'])
+        s.eyes[0].draw(img,q['bl']);s.eyes[1].draw(img,q['br']);s.mouth.draw(img,q['lo'],q['lw'])
         X1,Y1=s.rig.field(s.X,s.Y,q);up=lambda a:cv2.resize(a.astype(np.float32),(a.shape[1]*4,a.shape[0]*4),interpolation=cv2.INTER_LINEAR)
         M=np.float32([[4,0,1.5],[0,4,1.5]]);mx=cv2.warpAffine(X1.astype(np.float32),np.float32([[4,0,0],[0,4,0]]),(SW,SH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);my=cv2.warpAffine(Y1.astype(np.float32),np.float32([[4,0,0],[0,4,0]]),(SW,SH),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         c=cv2.remap(img,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);a=cv2.remap(s.m,mx,my,cv2.INTER_LINEAR);a=cv2.cvtColor(a,cv2.COLOR_GRAY2BGR)
@@ -111,7 +113,7 @@ def keyed(tt,K,names,d=.26):
         for n,x0,x1 in zip(names,a[1:],b[1:]): v[n]=x0+(x1-x0)*e
     return v
 def speech(tt,q,amp):
-    k,mo=mouth(tt);q['mo']=mo;q['mw']=1+k*(.80+.32*ev(WD,tt)-1);e=ev(SL,tt)*k;q['pt']+=amp*9*e;q['hy']=amp*(9*e-3*k);q['ln']+=amp*4*np.sin(tt*5.1)*k;q['bw']-=9*max(0,ev(SL,tt+.05)-.45)*k*amp;return k
+    k,_=mouth(tt);q['lo']=ev(LO,tt);q['lw']=ev(LW,tt);q['mw']=1+.35*(min(1,q['lw'])-1);q['mo']=1+.10*(q['lo']-.35)*k;e=ev(SL,tt)*k;q['pt']+=amp*9*e;q['hy']=amp*(9*e-3*k);q['ln']+=amp*4*np.sin(tt*5.1)*k;q['bw']-=9*max(0,ev(SL,tt+.05)-.45)*k*amp;return k
 SK=[(0,8,-4,-3,1.03,1,0),(1.15,-9,3,6,1.03,1,0),(1.62,-10,-24,-5,1.01,0,-16),(2.42,9,-2,7,1.085,1,-10),(3.35,-20,20,1,1.0,0,2),
     (19.4,-20,20,1,1.0,0,2),(19.95,8,-3,-5,1.03,1,-4),(21.2,-4,-7,8,1.115,1,-15),(21.85,10,12,13,1.05,1,-3),(22.8,-9,-5,-6,1.07,1,-13),(24.05,9,-1,5,1.10,1,-6),(25.35,3,3,10,1.09,1,-12)]
 def qscene(tt):
@@ -140,13 +142,13 @@ class Felt:
         s.arm=f.copy();s.arm[...,3]=cv2.bitwise_and(f[...,3],aw);s.body=f;s.body[...,3]=cv2.bitwise_and(f[...,3],255-arm)
         cap=np.zeros((FH,FW),np.uint8);cv2.circle(cap,(318,644),39,255,-1,cv2.LINE_AA)
         q=s.arm[590:700,270:362];src=F[612:612+68,232:232+46,:3];tile=np.tile(np.vstack([src,src[::-1]]),(1,2,1))[:110,:92];g=cv2.GaussianBlur(((q[...,:3].min(2)>95)).astype(np.float32),(0,0),2.2);g=np.clip(g*3,0,1)[...,None];q[...,:3]=(q[...,:3]*(1-g)+tile*g).astype(np.uint8);q[...,3]=np.maximum(q[...,3],cap[590:700,270:362])
-        s.rig=Rig(FC);s.eyes=[Eye(F,322,393,50,54,(388,285),9),Eye(F,558,444,51,56,(388,285),9)]
+        s.rig=Rig(FC);s.mouth=Mouth(F,'felt');s.eyes=[Eye(F,322,393,50,54,(388,285),9),Eye(F,558,444,51,56,(388,285),9)]
         g=np.arange(0,OW*K+4,4)/K+OX;h=np.arange(0,OH*K+4,4)/K+OY;s.X,s.Y=np.meshgrid(g.astype(np.float32),h.astype(np.float32));s.w,s.h=round(OW*K),round(OH*K)
         s.pm=lambda i:cv2.merge([cv2.multiply(c,i[...,3],scale=1/255) for c in cv2.split(i)[:3]]+[i[...,3]])
         s.armp=s.pm(s.arm)
     def up(s,a):return cv2.warpAffine(a.astype(np.float32),np.float32([[4,0,0],[0,4,0]]),(s.w,s.h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     def frame(s,q):
-        b=s.body.copy();s.eyes[0].draw(b,q['bl']);s.eyes[1].draw(b,q['br']);bp=s.pm(b)
+        b=s.body.copy();s.eyes[0].draw(b,q['bl']);s.eyes[1].draw(b,q['br']);s.mouth.draw(b,q['lo'],q['lw']);bp=s.pm(b)
         X1,Y1=s.rig.field(s.X,s.Y,q);bo=cv2.remap(bp,s.up(X1),s.up(Y1),cv2.INTER_AREA if 0 else cv2.INTER_LINEAR,borderValue=(0,0,0,0))
         Xs=s.X-q['ln']*(1120-s.Y)/1120;ax,ay=rot(Xs,s.Y,318,644,q['sh']);w=sm((655-ay)/85)*sm((262-ax)/50);fx,fy=rot(ax,ay,178,640,q['fo']);ax,ay=ax+(fx-ax)*w,ay+(fy-ay)*w
         ao=cv2.remap(s.armp,s.up(ax),s.up(ay),cv2.INTER_LINEAR,borderValue=(0,0,0,0))

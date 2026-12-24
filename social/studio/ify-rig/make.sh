@@ -1,0 +1,1 @@
+n=$1; rm -rf $n/cu $n/fe; python3 act.py $n && node cap.mjs $n && python3 sound.py $n && rm -rf $n/cu $n/fe && echo "$n done $(ffprobe -v error -show_entries format=duration,size -of csv=p=0 $n/reel.mp4)"
