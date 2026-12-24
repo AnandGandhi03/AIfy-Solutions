@@ -47,6 +47,12 @@ Page rules
 8. White/black/#1F5BFF, Geist. Ify always matches the reference design.
 9. Ify is in every Reel, photo and carousel (cover and last slide at least). Use the premium felt Ify (social/studio/img/ify-felt.png, transparent; ify-felt-m.png mirrored) on stills, and photoreal Veo Ify in Reels. Look: studio-lit collectible toy, felt texture, lots of white space.
 
+10. Say it right: the character Ify is "Eye-fee"; the company AIfy is "A.I.-fy".
+11. Ify's voice in Reels: Kokoro v1.0 (open licence, kokoro-onnx, model files on its GitHub releases), voice af_heart, speed about 1.0-1.1, pitched up 2 semitones. Same voice every time. No "Aww".
+12. Ify talks to camera: real dialogue, mouth driven by the audio, head turns, lean-ins, gestures and at least one close-up. Never a still picture with a zoom. Animation code: social/studio/ify-rig/.
+13. Keyword asks use IFY ("Comment IFY"), never "Comment DM". Up to 5 specific hashtags (Instagram's cap): trade or audience first, then topic, then SurreyBC.
+Schedule note: Night Shift "burst pipe" (Ep 2) moves to Mon Jan 4 with Ify's voice; still needs its ending.
+
 Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
 - 0-3 s: the payoff stakes on screen (time stamp, ringing phone, the cost) + a hook under 8 words.
 - 3-8 s: open loop ("watch what happens to this call").

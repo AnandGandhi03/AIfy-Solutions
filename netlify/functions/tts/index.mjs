@@ -79,7 +79,7 @@ export default async (req) => {
   if (req.method === "GET") return json({ v: 3, elevenlabs: Boolean(process.env.ELEVENLABS_API_KEY), openai: Boolean(process.env.OPENAI_API_KEY), gemini: Boolean(process.env.GOOGLE_TTS_API_KEY || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY), googleOwnKey: Boolean(process.env.GOOGLE_TTS_API_KEY), good }, 200, cors);
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, cors);
   let body; try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400, cors); }
-  const text = String(body?.text || "").replace(/\s+/g, " ").trim().slice(0, 500).replace(/AIfy/g, "A.I.-fy");
+  const text = String(body?.text || "").replace(/\s+/g, " ").trim().slice(0, 500).replace(/AIfy/g, "A.I.-fy").replace(/\bIfy\b/g, "Eye-fee");
   if (!text) return json({ error: "no_text" }, 400, cors);
   const limited = await dailyLimit(req, "tts", Number(process.env.TTS_DAILY_LIMIT || 400), cors); if (limited) return limited;
   const order = (process.env.TTS_PROVIDER || "elevenlabs,openai,gemini").split(",");
