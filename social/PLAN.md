@@ -53,7 +53,9 @@ Page rules
 13. Keyword asks use IFY ("Comment IFY"), never "Comment DM". Up to 5 specific hashtags (Instagram's cap): trade or audience first, then topic, then SurreyBC.
 Schedule note: Night Shift "burst pipe" (Ep 2) moves to Mon Jan 4 with Ify's voice; still needs its ending.
 
-Weeks already planned (the Saturday run must not add posts here): Dec 28 carousel, Dec 30 Reel, Jan 1 image are queued. Jan 4, 6, 8, 11, 13 and 15 are held for six finished Ify Reels (pipe, clinic, food, auto, shop, site; captions in social/studio/ify-rig/captions) waiting for the owner's OK. The Dec 26 run should only check last week and must not queue posts for those dates.
+Cadence (owner asked for more often and sooner, Dec 23): 5 posts a week, Mon to Fri at 8:00 AM, at least 3 of them talking-Ify Reels built with social/studio/ify-rig, the rest carousels or images with the felt Ify. One post a day at most. New use case and industry each time; do not repeat one from the last 3 weeks.
+Weeks already planned (do not add posts on these dates): Dec 24, 25, 26, 28, 29, 30, 31, Jan 1, 2 and 4 are queued. The Dec 26 run plans Tue Jan 5 to Fri Jan 8; the Jan 2 run plans Jan 11 to 15.
+Used so far in Reels: salon DMs, burst pipe (AI receptionist), restaurant AI search, clinic waitlist (automation), auto shop reviews (local SEO), landscaper website, retail analytics. Next ideas: dental no-shows, dealership "is my car ready?" calls, real estate enquiries, gym lapsed members, bookkeeper invoice chasing, daycare tour bookings, cleaning company quotes.
 
 Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
 - 0-3 s: the payoff stakes on screen (time stamp, ringing phone, the cost) + a hook under 8 words.
