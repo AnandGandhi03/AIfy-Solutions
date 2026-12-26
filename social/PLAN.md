@@ -49,6 +49,7 @@ Page rules
 
 10. Say it right: the character Ify is "Eye-fee"; the company AIfy is "A.I.-fy".
 11. Ify's voice in Reels: Kokoro v1.0 (open licence, kokoro-onnx, model files on its GitHub releases), voice af_heart, speed about 1.0-1.1, pitched up 2 semitones. Same voice every time. No "Aww".
+14. Names of example customers, staff and story characters: a real mix of backgrounds. Do not default to Indian names (owner feedback, Dec 25).
 12. Ify talks to camera: real dialogue, mouth driven by the audio, head turns, lean-ins, gestures and at least one close-up. Never a still picture with a zoom. Animation code: social/studio/ify-rig/.
 13. Keyword asks use IFY ("Comment IFY"), never "Comment DM". Up to 5 specific hashtags (Instagram's cap): trade or audience first, then topic, then SurreyBC.
 Schedule note: Night Shift "burst pipe" (Ep 2) moves to Mon Jan 4 with Ify's voice; still needs its ending.
