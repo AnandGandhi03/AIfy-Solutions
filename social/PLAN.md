@@ -27,6 +27,7 @@ ENGAGE: needs the owner's list of 10 accounts (5 reach, 3 peers, 2 buyers).
 # Posted / queued
 - 2026-12 week 1: Meet Ify; 3 jobs carousel (missed-call text back, reminders, review requests); AI visibility
 - 2026-12 week 2 (all published): Dec 14 SEO receipt reel; Dec 16 5 AI checks carousel; Dec 18 Ify night-shift reel (Instagram only, TikTok skipped)
+- 2026-12-26 run (queued): Jan 5 dealership is-my-car-ready reel; Jan 6 bookkeeper invoice reminders reel; Jan 7 cleaning company AI search reel; Jan 8 dental Google profile carousel. Dec 21 to 26 all published.
 - 2026-12-19 run, week 3 (queued): Dec 21 voicemail reel; Dec 23 holiday hours carousel; Dec 25 four numbers image (answer rate, booking rate, after-hours share, no-show rate)
 - Existing grid (before Dec): lead intake reel, HVAC after-hours reel, dealership missed calls carousel, Ify "Done!" reel, presenter intro reel, 4 old-brand posts (to archive)
 
@@ -55,8 +56,8 @@ Page rules
 Schedule note: Night Shift "burst pipe" (Ep 2) moves to Mon Jan 4 with Ify's voice; still needs its ending.
 
 Cadence (owner asked for more often and sooner, Dec 23): 5 posts a week, Mon to Fri at 8:00 AM, at least 3 of them talking-Ify Reels built with social/studio/ify-rig, the rest carousels or images with the felt Ify. One post a day at most. New use case and industry each time; do not repeat one from the last 3 weeks.
-Weeks already planned (do not add posts on these dates): Dec 24, 25, 26, 28, 29, 30, 31, Jan 1, 2 and 4 are queued. The Dec 26 run plans Tue Jan 5 to Fri Jan 8; the Jan 2 run plans Jan 11 to 15.
-Used so far in Reels: salon DMs, burst pipe (AI receptionist), restaurant AI search, clinic waitlist (automation), auto shop reviews (local SEO), landscaper website, retail analytics. Next ideas: dental no-shows, dealership "is my car ready?" calls, real estate enquiries, gym lapsed members, bookkeeper invoice chasing, daycare tour bookings, cleaning company quotes.
+Weeks already planned (do not add posts on these dates): Dec 24, 25, 26, 28, 29, 30, 31, Jan 1, 2, 4, 5, 6, 7 and 8 are queued. The Jan 2 run plans Mon Jan 11 to Fri Jan 15.
+Used so far in Reels: salon DMs, burst pipe (AI receptionist), restaurant AI search, clinic waitlist (automation), auto shop reviews (local SEO), landscaper website, retail analytics, dealership "is my car ready?" calls (AI receptionist, Jan 5), bookkeeper invoice reminders (automation, Jan 6), cleaning company move-out page for AI search (GEO/AEO, Jan 7). Carousels: holiday hours on Google, 5 jobs to hand to AI, 4 numbers, dental Google profile fixes (local SEO, Jan 8). Next ideas: dental no-shows, real estate enquiries, gym lapsed members, daycare tour bookings, cleaning company quotes, physio intake forms, restaurant reservations by phone, website speed check for a trades company.
 
 Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
 - 0-3 s: the payoff stakes on screen (time stamp, ringing phone, the cost) + a hook under 8 words.

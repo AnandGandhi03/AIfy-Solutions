@@ -1,0 +1,11 @@
+3 invoices past due, and nobody likes chasing money.
+
+Ify finds every overdue invoice, writes a friendly reminder with a link to pay, and waits for your OK before anything goes out. When a client pays, it's marked paid, and the next reminder only goes out if it's still needed.
+
+That's workflow automation for a bookkeeping firm: the same polite follow-up, sent on time, without the awkward call.
+
+Names and invoices in the video are examples.
+
+Want Ify chasing your invoices? Comment IFY.
+
+#Bookkeeping #Bookkeeper #SmallBusinessOwner #WorkflowAutomation #SurreyBC
