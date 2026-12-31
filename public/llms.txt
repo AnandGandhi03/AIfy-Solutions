@@ -12,6 +12,7 @@ AIfy Solutions is a company based in Surrey, BC. Contact: info@aify.solutions. B
 - [Websites and analytics](https://aify.solutions/websites-and-analytics): Fast, mobile-first websites with booking and lead capture, plus dashboards and weekly summaries.
 - [AI receptionist for Surrey businesses](https://aify.solutions/ai-receptionist-surrey): Missed calls, after-hours booking, follow-up and hand-off to staff for businesses in Surrey, BC.
 - [Local SEO in Surrey](https://aify.solutions/local-seo-surrey): Google Business Profile, local pages, reviews and AI search visibility for Surrey businesses.
+- [Auto and tire shops](https://aify.solutions/auto-repair-shops): AI that answers missed calls and follows up on declined repairs for independent shops, with a free 30-day pilot for three shops in and around Surrey, BC.
 - [Dealerships](https://aify.solutions/dealerships): AI voice agent for dealership service departments: booking, "is my car ready?" calls and outreach.
 - [Use cases](https://aify.solutions/use-cases): 25 jobs AIfy builds and runs, filterable by business type.
 - [How we work](https://aify.solutions/how-we-work): Discovery call, fixed-price proposal, build and test, then launch and improve.
