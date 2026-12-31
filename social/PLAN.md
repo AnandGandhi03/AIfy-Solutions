@@ -1,5 +1,14 @@
 # AIfy Instagram plan
 
+## FOCUS FROM JAN 11, 2027: independent auto and tire shops (overrides anything below that disagrees)
+Goal by Jan 31: 3 free 30-day pilots with independent shops in and around Surrey.
+Offer, one line: "We answer the calls you miss, and follow up on the repairs customers said no to." Page: https://aify.solutions/auto-repair-shops
+Cadence: 3 posts a week, Mon, Wed and Fri at 8:00 AM Pacific. Two are for auto or tire shops. The third can be a story episode (only once the owner has approved the characters and the episode) or another auto shop post.
+Never promise what isn't live yet: say "pilot" and "example", never claim shops already use it.
+Texts to a shop's customers in examples always name the shop and say how to opt out. Only customers the shop approved.
+Reserved, waiting for the owner's OK (do not fill or queue without it): Mon Jan 11 declined repairs (eps `declined`), Wed Jan 13 grinding brakes after hours (eps `grind`), Fri Jan 15 snow day tire calls (eps `snow`). The Jan 2 weekly run plans nothing new; it checks last week and reports.
+Next auto shop ideas: "is my car ready?" at a small shop, price questions with approved prices only, no-shows for morning drop-offs, spring tire swap list, shop website that never says which makes you work on, estimate waiting for a yes.
+
 Account: @aifysolutions. Sells: custom AI receptionists, workflow automation, GEO/AEO, websites, analytics and local SEO to local businesses (clinics, dealerships, trades, salons, restaurants, professional services) in Surrey, BC and across Canada.
 Themes: never miss a call · fill the calendar · get found (Google + AI search) · know your numbers.
 Cadence (owner's choice): 3 posts a week. Business audience: post 8:00 AM Pacific.
@@ -55,8 +64,8 @@ Page rules
 13. Keyword asks use IFY ("Comment IFY"), never "Comment DM". Up to 5 specific hashtags (Instagram's cap): trade or audience first, then topic, then SurreyBC.
 Schedule note: Night Shift "burst pipe" (Ep 2) moves to Mon Jan 4 with Ify's voice; still needs its ending.
 
-Cadence (owner asked for more often and sooner, Dec 23): 5 posts a week, Mon to Fri at 8:00 AM, at least 3 of them talking-Ify Reels built with social/studio/ify-rig, the rest carousels or images with the felt Ify. One post a day at most. New use case and industry each time; do not repeat one from the last 3 weeks.
-Weeks already planned (do not add posts on these dates): Dec 24, 25, 26, 28, 29, 30, 31, Jan 1, 2, 4, 5, 6, 7 and 8 are queued. The Jan 2 run plans Mon Jan 11 to Fri Jan 15.
+Cadence until Jan 8 (owner asked for more often and sooner, Dec 23; see FOCUS above for Jan 11 on): 5 posts a week, Mon to Fri at 8:00 AM, at least 3 of them talking-Ify Reels built with social/studio/ify-rig, the rest carousels or images with the felt Ify. One post a day at most. New use case and industry each time; do not repeat one from the last 3 weeks.
+Weeks already planned (do not add posts on these dates): Dec 24, 25, 26, 28, 29, 30, 31, Jan 1, 2, 4, 5, 6, 7 and 8 are queued. Jan 11, 13 and 15 are reserved (see FOCUS above).
 Used so far in Reels: salon DMs, burst pipe (AI receptionist), restaurant AI search, clinic waitlist (automation), auto shop reviews (local SEO), landscaper website, retail analytics, dealership "is my car ready?" calls (AI receptionist, Jan 5), bookkeeper invoice reminders (automation, Jan 6), cleaning company move-out page for AI search (GEO/AEO, Jan 7). Carousels: holiday hours on Google, 5 jobs to hand to AI, 4 numbers, dental Google profile fixes (local SEO, Jan 8). Next ideas: dental no-shows, real estate enquiries, gym lapsed members, daycare tour bookings, cleaning company quotes, physio intake forms, restaurant reservations by phone, website speed check for a trades company.
 
 Retention skeleton (Reels 30-45 s; carousels 6-8 slides)
