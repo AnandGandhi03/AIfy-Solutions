@@ -7,6 +7,8 @@ Cadence: 3 posts a week, Mon, Wed and Fri at 8:00 AM Pacific. Two are for auto o
 Never promise what isn't live yet: say "pilot" and "example", never claim shops already use it.
 Texts to a shop's customers in examples always name the shop and say how to opt out. Only customers the shop approved.
 Reserved, waiting for the owner's OK (do not fill or queue without it): Mon Jan 11 declined repairs (eps `declined`), Wed Jan 13 grinding brakes after hours (eps `grind`), Fri Jan 15 snow day tire calls (eps `snow`). The Jan 2 weekly run plans nothing new; it checks last week and reports.
+New look (owner supplied the three shop photos, social/studio/img/shops): Ify walks and talks on a real workbench, built with ify-rig/walk.py and ny.py. First used Jan 1, 2027. The owner has not approved it yet for the three reserved Reels.
+Jan 1 is the Happy New Year Reel; the four numbers image moved to Sun Jan 3.
 Next auto shop ideas: "is my car ready?" at a small shop, price questions with approved prices only, no-shows for morning drop-offs, spring tire swap list, shop website that never says which makes you work on, estimate waiting for a yes.
 
 Account: @aifysolutions. Sells: custom AI receptionists, workflow automation, GEO/AEO, websites, analytics and local SEO to local businesses (clinics, dealerships, trades, salons, restaurants, professional services) in Surrey, BC and across Canada.
