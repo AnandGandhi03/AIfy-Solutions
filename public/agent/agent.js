@@ -16,7 +16,7 @@
     { label: "How does pricing work?", prompt: "How does pricing work?" },
     { label: "Book a call", prompt: "I'd like to book a call with the team." }
   ];
-  var IFY = '<img src="/assets/ify/ify-head.webp" alt="" width="40" height="40" decoding="async">';
+  var IFY = '<img src="/assets/ify/ify-felt-head.webp" alt="" width="40" height="40" decoding="async">';
   var CURSOR = '<svg class="aia-cursor" viewBox="1440 -1560 420 1710" aria-hidden="true"><rect x="1580" y="-1504" width="140" height="1598" fill="#1F5BFF"/><rect x="1440" y="-1560" width="420" height="112" rx="40" fill="#1F5BFF"/><rect x="1440" y="38" width="420" height="112" rx="40" fill="#1F5BFF"/></svg>';
   var ICON = {
     close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',

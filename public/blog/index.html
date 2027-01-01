@@ -149,6 +149,6 @@ bs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribut
 cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat')===f);});});});})();
 </script>
 <script>(function(){var t=new URLSearchParams(location.search).get('topic');if(!t)return;var b=document.querySelector('[data-filter="'+t.replace(/"/g,'')+'"]');if(b)b.click();})();</script>
-<script src="/agent/agent.js" defer data-endpoint="/api/agent"></script>
+<script src="/agent/agent.js?v=2" defer data-endpoint="/api/agent"></script>
 </body>
 </html>

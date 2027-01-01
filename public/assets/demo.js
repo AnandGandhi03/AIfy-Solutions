@@ -224,8 +224,8 @@
       : s.step === "booked" ? "BOOKED: " + [b.service, b.slot, b.customer_name, b.vehicle].filter(Boolean).join(", ")
       : s.step === "text" ? "Confirmation text sent"
       : s.step === "advisor" ? "Note left for the " + (SHOP ? "shop" : "advisor") + ": " + (n.summary || "")
-      : s.step === "recall" || s.step === "status" ? s.title
-      : s.step === "transfer" ? s.title : "";
+      : s.step === "recall" || s.step === "status" ? "Looked up: " + s.title
+      : s.step === "transfer" ? "Handoff: " + s.title : "";
     if (t && call) call.done.push(t);
   }
   function onStep(s) {

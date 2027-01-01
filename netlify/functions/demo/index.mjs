@@ -25,8 +25,8 @@ export default async (req) => {
   return sseResponse(origin, async (send) => {
     const runTool = makeDemoTools({ channel: "web" });
     await runAgent({
-      system: DEMO_PROMPT({ channel: "web", now: new Date() }),
-      messages: withCallLog(messages, body.done), tools: DEMO_TOOLS, runTool,
+      system: withCallLog(DEMO_PROMPT({ channel: "web", now: new Date() }), body.done),
+      messages, tools: DEMO_TOOLS, runTool,
       model: process.env.DEMO_MODEL || "claude-haiku-5-5",
       maxTokens: 400, maxRounds: 6,
       onText: (delta) => send({ type: "text", delta }),

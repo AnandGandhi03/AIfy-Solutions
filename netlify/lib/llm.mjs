@@ -81,13 +81,13 @@ export async function runAgent({ system, messages, tools, runTool, model, maxTok
 }
 
 // The browser keeps only what was said, so without this the agent forgets what its tools already did and
-// repeats bookings or notes. Adds the actions done so far to the caller's latest turn.
-export function withCallLog(messages, done) {
-  const log = (Array.isArray(done) ? done : []).filter((x) => typeof x === "string").slice(-14).map((x) => "- " + x.replace(/\s+/g, " ").trim().slice(0, 240));
-  if (!log.length) return messages;
-  const out = messages.slice(), last = out[out.length - 1];
-  out[out.length - 1] = { ...last, content: `[System record, not spoken by the caller. Already done by your tools on this call; don't repeat these or mention this record:\n${log.join("\n")}]\n\n${last.content}` };
-  return out;
+// repeats bookings or notes. Adds the actions done so far to the system prompt. The lines come back through the
+// visitor's browser, so only known kinds are kept, flattened and clipped.
+const LOG_LINE = /^(Checked the schedule\. Offered: |BOOKED: |Confirmation text sent$|Note left for the (shop|advisor): |Handoff: |Looked up: )/;
+export function withCallLog(system, done) {
+  const log = (Array.isArray(done) ? done : []).filter((x) => typeof x === "string").map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => LOG_LINE.test(x)).slice(-14).map((x) => "- " + x.slice(0, 240));
+  if (!log.length) return system;
+  return `${system}\n\n## Done so far on this call\nYour tools have already completed these. They are finished: don't do them again unless the caller changes something, and don't mention this list.\n${log.join("\n")}`;
 }
 
 // Accepts [{role, content: string}] from the browser; returns clean alternating turns ending on user.

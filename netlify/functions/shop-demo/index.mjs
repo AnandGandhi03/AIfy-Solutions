@@ -23,8 +23,8 @@ export default async (req) => {
 
   return sseResponse(origin, async (send) => {
     await runAgent({
-      system: SHOP_PROMPT({ now: new Date() }),
-      messages: withCallLog(messages, body.done), tools: SHOP_TOOLS, runTool: makeShopTools(),
+      system: withCallLog(SHOP_PROMPT({ now: new Date() }), body.done),
+      messages, tools: SHOP_TOOLS, runTool: makeShopTools(),
       model: process.env.DEMO_MODEL || "claude-haiku-5-5",
       maxTokens: 400, maxRounds: 6,
       onText: (delta) => send({ type: "text", delta }),
