@@ -116,7 +116,7 @@
     line("caller", text);
     call.messages.push({ role: "user", content: text });
     call.busy = true; setStatus("Thinking…", "#1F5BFF");
-    var agentLine = null, said = "", spokenUpTo = 0;
+    var agentLine = null, said = "", spokenUpTo = 0, failed = false;
     var thinking = line("agent", "…"); thinking.classList.add("dm-interim");
 
     fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: call.messages }) })
@@ -144,6 +144,7 @@
           ? "The live demo isn't switched on yet. Email info@aify.solutions and we'll show you on a call."
           : String(err.message) === "rate_limited" ? "You've reached today's demo limit. Book a call and we'll walk you through it live."
           : "Sorry, the line dropped for a moment. Please try that again.";
+        failed = true;
         if (thinking.parentNode) thinking.remove();
         line("agent", msg); speak(msg, true);
       })
@@ -151,7 +152,10 @@
         if (thinking.parentNode) thinking.remove();
         flushSpeech(true);
         if (said.trim()) call.messages.push({ role: "assistant", content: said.trim() });
-        else call.messages.pop(); // nothing came back: let them try again
+        else {
+          call.messages.pop(); // nothing came back: let them try again
+          if (!call.ended && !call.wantsEnd && !failed) { line("agent", "Sorry, could you say that again?"); speak("Sorry, could you say that again?", true); }
+        }
         call.busy = false;
         if (call.ended) return;
         setStatus("Connected", "#1F5BFF");
@@ -175,6 +179,7 @@
       } else if (ev.type === "step") {
         onStep(ev);
       } else if (ev.type === "error") {
+        failed = true;
         if (thinking.parentNode) thinking.remove();
         line("agent", ev.message);
       }
