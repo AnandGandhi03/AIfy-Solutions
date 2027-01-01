@@ -86,3 +86,21 @@ test("long calls are trimmed at a caller's turn, and older pages still work", ()
   const old = readWebCall({ messages: [A("Thanks for calling"), U("hi")] }, [{ name: "book_appointment" }]);
   assert.equal(old.length, 3); assert.equal(old[2].content, "hi");
 });
+
+test("the schedule hands back what the caller already said", async () => {
+  const run = makeShopTools({ now: () => new Date("2027-01-04T18:00:00Z") });
+  const a = (await run("check_schedule", { job: "changeover on rims", customer_name: "Megan Clarke", vehicle: "2019 RAV4" })).data;
+  assert.deepEqual(a.already_told, { customer_name: "Megan Clarke", vehicle: "2019 RAV4" });
+  assert.deepEqual(a.still_need, ["which time"]);
+  const b = (await run("check_schedule", { job: "changeover on rims" })).data;
+  assert.deepEqual(b.still_need, ["which time", "name", "vehicle"]);
+});
+
+test("a record that doesn't add up still keeps what Ify said", () => {
+  const out = readWebCall({ messages: [
+    { role: "user", content: "hi" },
+    { role: "assistant", content: [{ type: "text", text: "On rims?" }, { type: "tool_use", id: "bad.id", name: "book_appointment", input: {} }] },
+    { role: "user", content: [{ type: "tool_result", tool_use_id: "bad.id", content: "{}" }] },
+    { role: "user", content: "yes" }] }, [{ name: "book_appointment" }]);
+  assert.deepEqual(out.map((m) => m.content), ["hi", "On rims?", "yes"]);
+});

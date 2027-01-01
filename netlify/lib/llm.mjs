@@ -133,10 +133,18 @@ export function readCall(msgs, toolNames, { maxTurns = 120, maxChars = 600 } = {
   return !open && last && last.role === "user" && typeof last.content === "string" ? out : null;
 }
 
+// Just what was said, for when the full record can't be used
+const spoken = (m) => {
+  if (!m || typeof m.content === "string") return m;
+  if (m.role !== "assistant" || !Array.isArray(m.content)) return null;
+  const text = m.content.filter((b) => b && b.type === "text" && typeof b.text === "string").map((b) => b.text).join(" ").trim();
+  return text ? { role: "assistant", content: text } : null;
+};
+
 export function readWebCall(body, tools) {
   const raw = Array.isArray(body && body.messages) ? body.messages.slice(-200) : [];
   if (raw.length && raw[0] && raw[0].role === "assistant") raw.unshift({ role: "user", content: "(The call connects.)" });
-  return readCall(raw, tools.map((t) => t.name)) || sanitizeMessages(raw.filter((m) => m && typeof m.content === "string"), { maxTurns: 41, maxChars: 600 });
+  return readCall(raw, tools.map((t) => t.name)) || sanitizeMessages(raw.map(spoken).filter(Boolean), { maxTurns: 41, maxChars: 600 });
 }
 
 export async function runWebCall({ system, messages, tools, runTool, model, send }) {

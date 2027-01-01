@@ -9,7 +9,9 @@ export const SHOP_TOOLS = [
       job: jobEnum,
       preferred_day: { type: "string", description: "today, tomorrow, a weekday, 'next week', or a date as YYYY-MM-DD. Leave out for the soonest." },
       time_of_day: { type: "string", enum: ["morning", "afternoon", "any"] },
-      not_before: { type: "string", description: "Earliest start in 24-hour HH:MM, if the caller gave one, e.g. 15:00" } }, required: ["job"] } },
+      not_before: { type: "string", description: "Earliest start in 24-hour HH:MM, if the caller gave one, e.g. 15:00" },
+      customer_name: { type: "string", description: "The caller's name, if they've said it at any point" },
+      vehicle: { type: "string", description: "Year, make and model, if they've said it at any point" } }, required: ["job"] } },
   { name: "book_appointment", description: "Book one of the times returned by check_schedule.",
     input_schema: { type: "object", properties: {
       job: jobEnum, slot: { type: "string", description: "Exactly as returned by check_schedule" },
@@ -57,8 +59,14 @@ export function makeShopTools({ now = () => new Date() } = {}) {
         if (!r.offered.length) return { data: { open_slots: [], note: "No openings in the next four weeks. Take a message for the shop." } };
         const picks = new Set(r.offered.map((s) => s.slot));
         const shown = r.shown.filter((s) => picks.has(s.slot) || s.start % 60 === 0);
+        // Hand back what the caller already gave, so the agent doesn't ask for it twice
+        const told = {}, need = ["which time"];
+        for (const [k, label] of [["customer_name", "name"], ["vehicle", "vehicle"]]) {
+          const v = String(input[k] || "").trim().slice(0, 80);
+          if (v) told[k] = v; else need.push(label);
+        }
         return {
-          data: { open_slots: r.offered.map((s) => s.slot), price: r.job.price, takes: `${r.job.minutes} minutes`, note: r.note },
+          data: { already_told: told, still_need: need, open_slots: r.offered.map((s) => s.slot), price: r.job.price, takes: `${r.job.minutes} minutes`, note: r.note },
           step: { step: "schedule", title: "Checked the bays", day: dayLabel(r.offered[0].day), offered: r.offered.map((s) => s.slot),
             slots: shown.map((s) => ({ time: s.time, status: picks.has(s.slot) ? "offered" : s.open ? "open" : "booked" })) },
         };
