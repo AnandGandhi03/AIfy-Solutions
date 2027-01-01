@@ -104,3 +104,10 @@ test("a record that doesn't add up still keeps what Ify said", () => {
     { role: "user", content: "yes" }] }, [{ name: "book_appointment" }]);
   assert.deepEqual(out.map((m) => m.content), ["hi", "On rims?", "yes"]);
 });
+
+test("a visit booked on the call can be moved, not doubled", async () => {
+  const run = makeShopTools({ now: () => MON_9AM });
+  const times = (await run("check_schedule", { job: "changeover on rims" })).data.open_slots;
+  const r = await run("book_appointment", { job: "changeover on rims", slot: times[1], customer_name: "Megan", vehicle: "2019 RAV4", moving: true });
+  assert.equal(r.data.moved, true); assert.equal(r.step.moved, true); assert.equal(r.step.title, "Visit moved");
+});

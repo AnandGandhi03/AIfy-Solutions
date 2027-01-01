@@ -12,11 +12,12 @@ export const SHOP_TOOLS = [
       not_before: { type: "string", description: "Earliest start in 24-hour HH:MM, if the caller gave one, e.g. 15:00" },
       customer_name: { type: "string", description: "The caller's name, if they've said it at any point" },
       vehicle: { type: "string", description: "Year, make and model, if they've said it at any point" } }, required: ["job"] } },
-  { name: "book_appointment", description: "Book one of the times returned by check_schedule.",
+  { name: "book_appointment", description: "Book one of the times returned by check_schedule. Also moves a visit booked earlier in this call: set moving to true with the new time.",
     input_schema: { type: "object", properties: {
       job: jobEnum, slot: { type: "string", description: "Exactly as returned by check_schedule" },
       customer_name: { type: "string" }, vehicle: { type: "string", description: "Year, make and model" },
-      notes: { type: "string", description: "Tire size, symptoms, arriving by tow, on the spare" } }, required: ["job", "slot", "customer_name", "vehicle"] } },
+      notes: { type: "string", description: "Tire size, symptoms, arriving by tow, on the spare" },
+      moving: { type: "boolean", description: "True only when this replaces the visit already booked on this call" } }, required: ["job", "slot", "customer_name", "vehicle"] } },
   { name: "send_confirmation_text", description: "Text the confirmation. Only after a booking, and only if the caller said yes to a text.",
     input_schema: { type: "object", properties: { message: { type: "string", description: "Under 250 characters, starting with 'Kestrel Tire & Auto:'. Day, time, job, vehicle, price, what to bring. End with 'Reply C to change or cancel.'" } }, required: ["message"] } },
   { name: "lookup_shop_info", description: "Look up hours, prices, job lengths, what the shop does, winter tire rules, payment, location.",
@@ -77,7 +78,7 @@ export function makeShopTools({ now = () => new Date() } = {}) {
         if (!hit) return { data: { booked: false, error: "That time isn't open. Call check_schedule and offer the times it returns." } };
         const job = JOBS[input.job];
         const b = { customer_name: input.customer_name, vehicle: input.vehicle, service: job.label, slot: hit.slot, bay: `Bay ${hit.bay}`, length: `${job.minutes} min`, price: `${job.price}, plus tax`, notes: input.notes };
-        return { data: { booked: true, slot: hit.slot, job: job.label, price: b.price }, step: { step: "booked", title: "Visit booked", booking: b } };
+        return { data: { booked: true, ...(input.moving === true ? { moved: true, note: "The earlier time was released." } : {}), slot: hit.slot, job: job.label, price: b.price }, step: { step: "booked", title: input.moving === true ? "Visit moved" : "Visit booked", moved: input.moving === true, booking: b } };
       }
       case "send_confirmation_text":
         return { data: { sent: true }, step: { step: "text", title: "Confirmation text", to: mask, body: String(input.message || "").slice(0, 300), real: false } };

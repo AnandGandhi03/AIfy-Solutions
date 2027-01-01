@@ -119,7 +119,7 @@
     var turn = null, agentLine = null, said = "", spokenUpTo = 0, failed = false;
     var thinking = line("agent", "…"); thinking.classList.add("dm-interim");
 
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: call.messages }) })
+    post({ messages: call.messages })
       .then(function (res) {
         if (!res.ok || !res.body) throw new Error(res.status === 503 ? "not_configured" : res.status === 429 ? "rate_limited" : "http_" + res.status);
         var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -141,7 +141,7 @@
       })
       .catch(function (err) {
         var msg = String(err.message) === "not_configured"
-          ? "The live demo isn't switched on yet. Email info@aify.solutions and we'll show you on a call."
+          ? "The demo isn't available right now. Please try again in a few minutes, or email info@aify.solutions and we'll show you on a call."
           : String(err.message) === "rate_limited" ? "You've reached today's demo limit. Book a call and we'll walk you through it live."
           : "Sorry, the line dropped for a moment. Please try that again.";
         failed = true;
@@ -234,9 +234,10 @@
       understood(SHOP ? "Wants to book a visit" : "Wants to book service");
       step("booked", "done", (b.slot || "") + " · " + (b.service || ""));
       if (lastSlots) $$(".dm-slot", lastSlots).forEach(function (p) { if (b.slot && b.slot.indexOf(p.getAttribute("data-time")) >= 0) { p.className = "dm-slot is-picked"; } });
-      c = SHOP ? card("Visit booked", "Shop calendar", true) : card("Appointment booked", "Confirmation " + (b.confirmation || ""), true);
+      c = SHOP ? card(s.moved ? "Visit moved" : "Visit booked", "Shop calendar", true) : card("Appointment booked", "Confirmation " + (b.confirmation || ""), true);
       c.appendChild(rows(SHOP ? [["Customer", b.customer_name], ["Vehicle", b.vehicle], ["Job", b.service], ["When", b.slot], ["Bay", b.bay && (b.bay + " · " + b.length)], ["Price", b.price], ["Notes", b.notes]] : [["Customer", b.customer_name], ["Vehicle", b.vehicle], ["Service", b.service], ["When", b.slot], ["Transport", b.transport || "waiting"], ["Advisor", b.advisor && (b.advisor + " · " + (b.bay || ""))]]));
-      addCard(c); call && call.bookings.push(b);
+      addCard(c);
+      if (call) { if (s.moved) call.bookings.pop(); call.bookings.push(b); }
     } else if (s.step === "text") {
       step("text", "done", "To " + s.to + (s.real ? "" : " (simulated in this demo)"));
       c = card("Text message", "To " + s.to);
@@ -446,6 +447,15 @@
       })
       .catch(function (err) { btn.disabled = false; btn.textContent = btnLabel; ui.formMsg.textContent = String(err.message) === "error" ? "Couldn't send just now. Please email info@aify.solutions." : err.message; ui.formMsg.style.color = "#0A0A0A"; });
   });
+
+  // Right after an update some servers answer 503 for a moment, before doing any work. Ask again quietly.
+  function post(body, tries) {
+    tries = tries || 0;
+    return fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(function (res) {
+      if (res.status !== 503 || tries >= 4) return res;
+      return new Promise(function (ok) { setTimeout(ok, 400 * (tries + 1)); }).then(function () { return post(body, tries + 1); });
+    });
+  }
 
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
