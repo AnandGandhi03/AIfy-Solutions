@@ -3,14 +3,18 @@
 const apiUrl = () => (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages";
 
 // Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens. With the short limits used for
-// spoken replies it could use them all up and say nothing, so it's off for these quick agents.
-const noThinking = (model) => (/claude-haiku-5/.test(model) ? { thinking: { type: "disabled" } } : {});
+// spoken replies it could use them all up and say nothing. Agents either ask for brief thinking (think: "low"),
+// which gets its own headroom, or run without it.
+const THINKING_ROOM = 1500;
+const thinkingOpts = (model, maxTokens, think) => !/claude-haiku-5/.test(model) ? { max_tokens: maxTokens }
+  : think ? { max_tokens: maxTokens + THINKING_ROOM, output_config: { effort: think } }
+  : { max_tokens: maxTokens, thinking: { type: "disabled" } };
 
-export async function streamTurn({ system, messages, tools, toolChoice, model, maxTokens = 700, onText }) {
+export async function streamTurn({ system, messages, tools, toolChoice, model, maxTokens = 700, think, onText }) {
   const res = await fetch(apiUrl(), {
     method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model, max_tokens: maxTokens, ...noThinking(model), system, tools, ...(toolChoice ? { tool_choice: toolChoice } : {}), messages, stream: true }),
+    body: JSON.stringify({ model, ...thinkingOpts(model, maxTokens, think), system, tools, ...(toolChoice ? { tool_choice: toolChoice } : {}), messages, stream: true }),
   });
   if (!res.ok || !res.body) {
     const t = await res.text().catch(() => "");
@@ -34,12 +38,16 @@ export async function streamTurn({ system, messages, tools, toolChoice, model, m
       if (ev.type === "content_block_start") {
         blocks[ev.index] = ev.content_block.type === "tool_use"
           ? { type: "tool_use", id: ev.content_block.id, name: ev.content_block.name, _json: "" }
+          : ev.content_block.type === "thinking" ? { type: "thinking", thinking: ev.content_block.thinking || "", signature: ev.content_block.signature || "" }
+          : ev.content_block.type === "redacted_thinking" ? { ...ev.content_block }
           : { type: "text", text: "" };
       } else if (ev.type === "content_block_delta") {
         const b = blocks[ev.index];
         if (!b) continue;
         if (ev.delta.type === "text_delta") { b.text += ev.delta.text; onText && onText(ev.delta.text); }
         else if (ev.delta.type === "input_json_delta") b._json += ev.delta.partial_json;
+        else if (ev.delta.type === "thinking_delta") b.thinking += ev.delta.thinking; // never sent to the visitor
+        else if (ev.delta.type === "signature_delta") b.signature += ev.delta.signature;
       } else if (ev.type === "content_block_stop") {
         const b = blocks[ev.index];
         if (b && b.type === "tool_use") { try { b.input = b._json ? JSON.parse(b._json) : {}; } catch { b.input = {}; } delete b._json; }
@@ -54,12 +62,12 @@ export async function streamTurn({ system, messages, tools, toolChoice, model, m
 }
 
 // Runs the model, executes tools, repeats. Returns the full conversation and all text written.
-export async function runAgent({ system, messages, tools, runTool, model, maxTokens, maxRounds = 4, onText, onTool, onToolResult }) {
+export async function runAgent({ system, messages, tools, runTool, model, maxTokens, think, maxRounds = 4, onText, onTool, onToolResult }) {
   const convo = messages.slice();
   let text = "";
   for (let round = 0; round <= maxRounds; round++) {
     const { content, stopReason } = await streamTurn({
-      system, messages: convo, tools, model, maxTokens,
+      system, messages: convo, tools, model, maxTokens, think,
       onText: (d) => { text += d; onText && onText(d); },
     });
     if (content.length) convo.push({ role: "assistant", content });
@@ -80,14 +88,68 @@ export async function runAgent({ system, messages, tools, runTool, model, maxTok
   return { convo, text };
 }
 
-// The browser keeps only what was said, so without this the agent forgets what its tools already did and
-// repeats bookings or notes. Adds the actions done so far to the system prompt. The lines come back through the
-// visitor's browser, so only known kinds are kept, flattened and clipped.
-const LOG_LINE = /^(Checked the schedule\. Offered: |BOOKED: |Confirmation text sent$|Note left for the (shop|advisor): |Handoff: |Looked up: )/;
-export function withCallLog(system, done) {
-  const log = (Array.isArray(done) ? done : []).filter((x) => typeof x === "string").map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => LOG_LINE.test(x)).slice(-14).map((x) => "- " + x.slice(0, 240));
-  if (!log.length) return system;
-  return `${system}\n\n## Done so far on this call\nYour tools have already completed these. They are finished: don't do them again unless the caller changes something, and don't mention this list.\n${log.join("\n")}`;
+// ---------- browser voice calls ----------
+// The server keeps nothing between turns, so the browser holds the conversation. Each turn it gets back what the
+// agent did, tool calls and results included, and returns it with the next turn. Without the real record the agent
+// doubts its own bookings, repeats them, or corrects itself out loud.
+const isId = (x) => typeof x === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(x);
+
+// Strings are what was said; arrays are tool calls or their results. Returns null if the record doesn't add up.
+export function readCall(msgs, toolNames, { maxTurns = 120, maxChars = 600 } = {}) {
+  if (!Array.isArray(msgs) || !msgs.length) return null;
+  const names = new Set(toolNames), out = [];
+  let open = null; // tool calls waiting for their results
+  const cut = (x, n) => String(x).slice(0, n);
+  for (const m of msgs) {
+    if (!m || (m.role !== "user" && m.role !== "assistant")) return null;
+    if (typeof m.content === "string") {
+      if (open) return null;
+      const c = cut(m.content.trim(), m.role === "user" ? maxChars : 4000);
+      if (c) out.push({ role: m.role, content: c });
+    } else if (Array.isArray(m.content) && m.role === "assistant") {
+      if (open) return null;
+      const blocks = [], ids = new Set();
+      for (const b of m.content.slice(0, 12)) {
+        if (b && b.type === "text" && typeof b.text === "string") { if (b.text.trim()) blocks.push({ type: "text", text: cut(b.text, 4000) }); }
+        else if (b && b.type === "tool_use" && isId(b.id) && names.has(b.name) && b.input && typeof b.input === "object" && JSON.stringify(b.input).length < 3000) { blocks.push({ type: "tool_use", id: b.id, name: b.name, input: b.input }); ids.add(b.id); }
+        else return null;
+      }
+      if (blocks.length) out.push({ role: "assistant", content: blocks });
+      if (ids.size) open = ids;
+    } else if (Array.isArray(m.content)) {
+      if (!open || m.content.length !== open.size) return null;
+      const blocks = [];
+      for (const b of m.content) {
+        if (!b || b.type !== "tool_result" || !open.delete(b.tool_use_id) || typeof b.content !== "string") return null;
+        blocks.push({ type: "tool_result", tool_use_id: b.tool_use_id, content: cut(b.content, 3000) });
+      }
+      out.push({ role: "user", content: blocks });
+      open = null;
+    } else return null;
+  }
+  // Long calls: drop the oldest turns, starting again at something the caller said
+  while (out.length > maxTurns || (out.length && !(out[0].role === "user" && typeof out[0].content === "string"))) out.shift();
+  const last = out[out.length - 1];
+  return !open && last && last.role === "user" && typeof last.content === "string" ? out : null;
+}
+
+export function readWebCall(body, tools) {
+  const raw = Array.isArray(body && body.messages) ? body.messages.slice(-200) : [];
+  if (raw.length && raw[0] && raw[0].role === "assistant") raw.unshift({ role: "user", content: "(The call connects.)" });
+  return readCall(raw, tools.map((t) => t.name)) || sanitizeMessages(raw.filter((m) => m && typeof m.content === "string"), { maxTurns: 41, maxChars: 600 });
+}
+
+export async function runWebCall({ system, messages, tools, runTool, model, send }) {
+  const { convo } = await runAgent({
+    system, messages, tools, runTool, model, maxTokens: 400, think: "low", maxRounds: 6,
+    onText: (delta) => send({ type: "text", delta }),
+    onTool: (name) => send({ type: "tool", name }),
+    onToolResult: (name, input, out) => { if (out && out.step) send({ type: "step", ...out.step }); },
+  });
+  const turn = convo.slice(messages.length)
+    .map((m) => (Array.isArray(m.content) ? { role: m.role, content: m.content.filter((b) => b.type !== "thinking" && b.type !== "redacted_thinking") } : m))
+    .filter((m) => m.content.length);
+  send({ type: "turn", messages: turn });
 }
 
 // Accepts [{role, content: string}] from the browser; returns clean alternating turns ending on user.

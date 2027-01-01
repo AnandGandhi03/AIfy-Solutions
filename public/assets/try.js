@@ -105,7 +105,7 @@
     line("caller", text);
     call.messages.push({ role: "user", content: text });
     call.busy = true; setStatus("Thinking…", "#1F5BFF");
-    var agentLine = null, said = "", spokenUpTo = 0;
+    var turn = null, agentLine = null, said = "", spokenUpTo = 0;
     var thinking = line("agent", "…"); thinking.classList.add("dm-interim");
 
     fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "talk", id: BIZ_ID, messages: call.messages }) })
@@ -140,7 +140,8 @@
       .then(function () {
         if (thinking.parentNode) thinking.remove();
         flushSpeech(true);
-        if (said.trim()) call.messages.push({ role: "assistant", content: said.trim() });
+        if (turn && turn.length) call.messages = call.messages.concat(turn); // what was said and what the tools did
+        else if (said.trim()) call.messages.push({ role: "assistant", content: said.trim() });
         else call.messages.pop(); // nothing came back: let them try again
         call.busy = false;
         if (call.ended) return;
@@ -164,6 +165,8 @@
         markActive(ev.name);
       } else if (ev.type === "step") {
         onStep(ev);
+      } else if (ev.type === "turn") {
+        turn = ev.messages;
       } else if (ev.type === "error") {
         if (thinking.parentNode) thinking.remove();
         line("agent", ev.message);
