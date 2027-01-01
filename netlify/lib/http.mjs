@@ -29,13 +29,21 @@ export function corsHeaders(origin) {
 export function json(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), { status, headers: { ...headers, "content-type": "application/json" } });
 }
+const BOOT_HAD_KEY = !!process.env.ANTHROPIC_API_KEY;
+let misses = 0;
 // Guards common to the browser-facing endpoints. Returns a Response to send back, or null to continue.
 export function guard(req, { needsKey = true } = {}) {
   const origin = req.headers.get("origin") || "";
   const cors = corsHeaders(origin);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (!originAllowed(origin)) return json({ error: "origin_not_allowed" }, 403, cors);
-  if (needsKey && !process.env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, cors);
+  if (needsKey && !process.env.ANTHROPIC_API_KEY) { // names only, never values
+    const nenv = (k) => { try { return !!globalThis.Netlify?.env?.get(k); } catch { return "err"; } };
+    console.warn("no ai key", JSON.stringify({ up: Math.round(process.uptime()), started: BOOT_HAD_KEY, n: ++misses,
+      proc: Object.keys(process.env).filter((k) => /ANTHROPIC|GATEWAY|OPENAI|GEMINI/.test(k)),
+      netlify: ["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "NETLIFY_AI_GATEWAY_KEY", "NETLIFY_AI_GATEWAY_URL", "NETLIFY_AI_GATEWAY_BASE_URL"].filter((k) => nenv(k) === true) }));
+    return json({ error: "not_configured" }, 503, cors);
+  }
   return null;
 }
 export function sseResponse(origin, run) {
