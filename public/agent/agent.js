@@ -8,7 +8,7 @@
   var script = document.currentScript;
   var ENDPOINT = (script && script.getAttribute("data-endpoint")) || "/api/agent";
   var KEY = "aify-agent-v1";
-  var DEMO_URL = "/demo";
+  var DEMO_URL = "/tire-shop-demo";
   var GREETING = "Hi, I'm Ify, AIfy's AI assistant. Ask me anything about what we build and how it would work for your business, or I can set up a call with the team.";
   var CHIPS = [
     { label: "Try the live demo", href: DEMO_URL, primary: true },

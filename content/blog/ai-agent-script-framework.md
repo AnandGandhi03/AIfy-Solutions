@@ -67,7 +67,7 @@ For the first few weeks, read every summary. Look for questions it couldn't answ
 
 ## Hear the framework in action
 
-Our [live demo](/demo) is built exactly this way: a short greeting, one question at a time, real tools for schedule, booking, texts and advisor notes, and a hand-off when needed. Call it from your browser and try to trip it up.
+Our [live demo](/tire-shop-demo) is built exactly this way: a short greeting, one question at a time, real tools for schedule, booking, texts and notes to the team, and a hand-off when needed. Call it from your browser and try to trip it up.
 
 ## Frequently asked questions
 

@@ -1,7 +1,7 @@
 ---
 title: Terms of use
 slug: terms
-updated: October 14, 2026
+updated: January 1, 2027
 description: The terms for using aify.solutions, Ify (our website assistant), the live demo and the demo phone line.
 ---
 
@@ -11,7 +11,7 @@ Work we do for clients is covered by a separate written agreement, not these ter
 
 ## The demo uses sample data
 
-The live demo and demo phone line simulate a service desk for **Harbour Lane Motors, a fictional sample dealership**. Its schedule, prices, policies, recalls, repair orders, advisors and confirmation codes are invented for demonstration.
+The live demos and demo phone line simulate two businesses that don't exist: **Harbour Lane Motors, a dealership**, and **Kestrel Tire & Auto, a tire shop**. Their schedules, prices, policies, recalls, repair orders, staff and confirmation codes are invented for demonstration.
 
 - **No real appointments are booked**, and no real vehicle, recall or repair information is checked.
 - In the browser demo, confirmation texts are simulated. On the demo phone line, a real text message may be sent to the number you called from, clearly marked as a demo.

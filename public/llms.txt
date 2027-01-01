@@ -17,7 +17,7 @@ AIfy Solutions is a company based in Surrey, BC. Contact: info@aify.solutions. B
 - [Use cases](https://aify.solutions/use-cases): 25 jobs AIfy builds and runs, filterable by business type.
 - [How we work](https://aify.solutions/how-we-work): Discovery call, fixed-price proposal, build and test, then launch and improve.
 - [Free AI visibility check](https://aify.solutions/ai-visibility): See whether AI assistants recommend your business, who they name instead, and what to fix.
-- [Live demo](https://aify.solutions/demo): Call an AI service desk from the browser and watch it answer, book and brief the advisor.
+- [Dealership demo](https://aify.solutions/demo): Call an AI service desk from the browser and watch it answer, book and brief the advisor.
 - [Tire shop demo](https://aify.solutions/tire-shop-demo): Call Ify at a sample tire shop from the browser and see the booking, the text and the owner summary.
 - [About](https://aify.solutions/about): A product-led team in Surrey, BC that designs and builds AI around how businesses run.
 - [Trust](https://aify.solutions/trust): Plain answers about customer data and the service providers AIfy uses.

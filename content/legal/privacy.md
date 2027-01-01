@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 slug: privacy
-updated: October 19, 2026
+updated: January 1, 2027
 description: How AIfy Solutions collects, uses and protects personal information, including our AI agent, live demo, demo phone line and requested AI calls.
 ---
 
@@ -47,7 +47,8 @@ We use trusted providers to run our services. They process information on our be
 | Anthropic | AI model that powers Ify (website chat), our phone calls and the demo | United States |
 | Twilio | Demo phone line: calls, speech-to-text, text-to-speech and SMS | United States |
 | Resend (if enabled) | Delivering lead notifications by email to our team | United States |
-| Google | Web fonts; scheduling if you book a call through our booking page | United States and other regions |
+| Google | Web fonts | United States and other regions |
+| Calendly | Scheduling, if you pick a time for a call | United States |
 
 Because these providers are outside Canada, your information may be stored and processed in other countries and may be accessible to authorities there under their laws.
 
