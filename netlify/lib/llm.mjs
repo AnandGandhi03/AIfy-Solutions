@@ -2,11 +2,15 @@
 // Netlify AI Gateway injects ANTHROPIC_BASE_URL (and a key) when no key of your own is set.
 const apiUrl = () => (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages";
 
+// Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens. With the short limits used for
+// spoken replies it could use them all up and say nothing, so it's off for these quick agents.
+const noThinking = (model) => (/claude-haiku-5/.test(model) ? { thinking: { type: "disabled" } } : {});
+
 export async function streamTurn({ system, messages, tools, toolChoice, model, maxTokens = 700, onText }) {
   const res = await fetch(apiUrl(), {
     method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model, max_tokens: maxTokens, system, tools, ...(toolChoice ? { tool_choice: toolChoice } : {}), messages, stream: true }),
+    body: JSON.stringify({ model, max_tokens: maxTokens, ...noThinking(model), system, tools, ...(toolChoice ? { tool_choice: toolChoice } : {}), messages, stream: true }),
   });
   if (!res.ok || !res.body) {
     const t = await res.text().catch(() => "");
@@ -74,6 +78,16 @@ export async function runAgent({ system, messages, tools, runTool, model, maxTok
     if (text && !/\s$/.test(text)) { text += " "; onText && onText(" "); }
   }
   return { convo, text };
+}
+
+// The browser keeps only what was said, so without this the agent forgets what its tools already did and
+// repeats bookings or notes. Adds the actions done so far to the system prompt. The lines come back through the
+// visitor's browser, so only known kinds are kept, flattened and clipped.
+const LOG_LINE = /^(Checked the schedule\. Offered: |BOOKED: |Confirmation text sent$|Note left for the (shop|advisor): |Handoff: |Looked up: )/;
+export function withCallLog(system, done) {
+  const log = (Array.isArray(done) ? done : []).filter((x) => typeof x === "string").map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => LOG_LINE.test(x)).slice(-14).map((x) => "- " + x.slice(0, 240));
+  if (!log.length) return system;
+  return `${system}\n\n## Done so far on this call\nYour tools have already completed these. They are finished: don't do them again unless the caller changes something, and don't mention this list.\n${log.join("\n")}`;
 }
 
 // Accepts [{role, content: string}] from the browser; returns clean alternating turns ending on user.

@@ -3,7 +3,7 @@
 // POST /api/demo { messages } -> SSE: text deltas, tool status, workflow steps
 import { DEMO_PROMPT, DEMO_GREETING } from "../../lib/dealer/prompt.mjs";
 import { DEMO_TOOLS, makeDemoTools } from "../../lib/dealer/tools.mjs";
-import { runAgent, sanitizeMessages } from "../../lib/llm.mjs";
+import { runAgent, sanitizeMessages, withCallLog } from "../../lib/llm.mjs";
 import { guard, json, corsHeaders, sseResponse, dailyLimit } from "../../lib/http.mjs";
 
 export const config = { path: "/api/demo" };
@@ -25,7 +25,7 @@ export default async (req) => {
   return sseResponse(origin, async (send) => {
     const runTool = makeDemoTools({ channel: "web" });
     await runAgent({
-      system: DEMO_PROMPT({ channel: "web", now: new Date() }),
+      system: withCallLog(DEMO_PROMPT({ channel: "web", now: new Date() }), body.done),
       messages, tools: DEMO_TOOLS, runTool,
       model: process.env.DEMO_MODEL || "claude-haiku-5-5",
       maxTokens: 400, maxRounds: 6,

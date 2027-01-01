@@ -1,12 +1,14 @@
-/* AIfy live dealership demo: browser voice call + "what your team sees" view + lead form.
-   Talks to /api/demo (the Harbour Lane Motors service-desk agent). Separate from AIfy Agent. */
+/* AIfy live demos: browser voice call + "what your team sees" view + lead form. Separate from AIfy Agent.
+   /demo is the dealership (Harbour Lane Motors, /api/demo). /tire-shop-demo sets data-demo-kind="shop"
+   on #demo-call and is the tire shop (Kestrel Tire & Auto, /api/shop-demo). */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var callEl = $("#demo-call"); if (!callEl) return;
-  var ENDPOINT = "/api/demo";
-  var GREETING = "Thanks for calling Harbour Lane Motors service. I'm the AI assistant, how can I help you today?";
+  var SHOP = callEl.getAttribute("data-demo-kind") === "shop";
+  var ENDPOINT = SHOP ? "/api/shop-demo" : "/api/demo";
+  var GREETING = SHOP ? "Thanks for calling Kestrel Tire and Auto. I'm Ify, the shop's AI assistant. How can I help?" : "Thanks for calling Harbour Lane Motors service. I'm the AI assistant, how can I help you today?";
 
   var ui = {
     status: $("[data-demo-status-text]"), light: $("[data-demo-light]"), timer: $("[data-demo-timer]"),
@@ -32,7 +34,7 @@
   function prettyPhone(p) { var d = String(p).replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : p; }
 
   if (!SR) {
-    ui.note.textContent = "Voice input isn't available in this browser, so type what you'd say (replies are still spoken where supported). Sample store and data: nothing is really booked, texts are simulated.";
+    ui.note.textContent = "Voice input isn't available in this browser, so type what you'd say (replies are still spoken where supported). Sample " + (SHOP ? "shop" : "store") + " and data: nothing is really booked, texts are simulated.";
   }
 
   // ---------- call lifecycle ----------
@@ -60,7 +62,7 @@
     if (call && !call.ended) return;
     unlockSpeech();
     resetViews();
-    call = { messages: [{ role: "assistant", content: GREETING }], startedAt: 0, busy: false, ended: false, summary: null, bookings: [], firstUser: "" };
+    call = { messages: [{ role: "assistant", content: GREETING }], startedAt: 0, busy: false, ended: false, summary: null, bookings: [], needs: [], done: [], firstUser: "" };
     setStatus("Ringing…", "#9E9EA3");
     ui.start.hidden = true; ui.end.hidden = false; ui.talk.hidden = !SR;
     callEl.classList.remove("dm-idle");
@@ -92,8 +94,8 @@
     });
     if (ui.after) ui.after.hidden = false;
     var hint = el("div", "dm-card is-dark");
-    hint.innerHTML = "<h3>Want this for your store?</h3><p>We'll build it around your hours, services and scheduler.</p>";
-    var a = el("a"); a.href = "#get-this"; a.textContent = "Book a 15-minute call"; a.style.cssText = "align-self:flex-start;text-decoration:none;background:#FFFFFF;color:#0A0A0A;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600";
+    hint.innerHTML = SHOP ? "<h3>Want this on your shop's phone?</h3><p>We set it up with your hours, bays and prices. The pilot is free for 30 days.</p>" : "<h3>Want this for your store?</h3><p>We'll build it around your hours, services and scheduler.</p>";
+    var a = el("a"); a.href = "#get-this"; a.textContent = SHOP ? "Ask about the free pilot" : "Book a 15-minute call"; a.style.cssText = "align-self:flex-start;text-decoration:none;background:#FFFFFF;color:#0A0A0A;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600";
     hint.appendChild(a); addCard(hint);
   }
 
@@ -114,10 +116,10 @@
     line("caller", text);
     call.messages.push({ role: "user", content: text });
     call.busy = true; setStatus("Thinking…", "#1F5BFF");
-    var agentLine = null, said = "", spokenUpTo = 0;
+    var agentLine = null, said = "", spokenUpTo = 0, failed = false;
     var thinking = line("agent", "…"); thinking.classList.add("dm-interim");
 
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: call.messages }) })
+    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: call.messages, done: call.done }) })
       .then(function (res) {
         if (!res.ok || !res.body) throw new Error(res.status === 503 ? "not_configured" : res.status === 429 ? "rate_limited" : "http_" + res.status);
         var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -142,6 +144,7 @@
           ? "The live demo isn't switched on yet. Email info@aify.solutions and we'll show you on a call."
           : String(err.message) === "rate_limited" ? "You've reached today's demo limit. Book a call and we'll walk you through it live."
           : "Sorry, the line dropped for a moment. Please try that again.";
+        failed = true;
         if (thinking.parentNode) thinking.remove();
         line("agent", msg); speak(msg, true);
       })
@@ -149,7 +152,10 @@
         if (thinking.parentNode) thinking.remove();
         flushSpeech(true);
         if (said.trim()) call.messages.push({ role: "assistant", content: said.trim() });
-        else call.messages.pop(); // nothing came back: let them try again
+        else {
+          call.messages.pop(); // nothing came back: let them try again
+          if (!call.ended && !call.wantsEnd && !failed) { line("agent", "Sorry, could you say that again?"); speak("Sorry, could you say that again?", true); }
+        }
         call.busy = false;
         if (call.ended) return;
         setStatus("Connected", "#1F5BFF");
@@ -173,6 +179,7 @@
       } else if (ev.type === "step") {
         onStep(ev);
       } else if (ev.type === "error") {
+        failed = true;
         if (thinking.parentNode) thinking.remove();
         line("agent", ev.message);
       }
@@ -184,8 +191,8 @@
     }
   }
 
-  var TOOL_STATUS = { check_schedule: "Checking the schedule…", book_appointment: "Booking…", send_confirmation_text: "Texting the customer…", notify_advisor: "Briefing the advisor…", lookup_service_info: "Looking it up…", check_recalls: "Checking recalls…", repair_status: "Checking the repair order…", transfer_to_person: "Transferring…", end_call: "Wrapping up…" };
-  var TOOL_STEP = { check_schedule: "schedule", book_appointment: "booked", send_confirmation_text: "text", notify_advisor: "advisor", end_call: "summary" };
+  var TOOL_STATUS = { check_schedule: "Checking the schedule…", book_appointment: "Booking…", send_confirmation_text: "Texting the customer…", notify_advisor: "Briefing the advisor…", lookup_service_info: "Looking it up…", check_recalls: "Checking recalls…", repair_status: "Checking the repair order…", lookup_shop_info: "Looking it up…", notify_shop: "Leaving a note for the shop…", transfer_to_person: "Transferring…", end_call: "Wrapping up…" };
+  var TOOL_STEP = { check_schedule: "schedule", book_appointment: "booked", send_confirmation_text: "text", notify_advisor: "advisor", notify_shop: "advisor", end_call: "summary" };
   function markActive(tool) { var s = TOOL_STEP[tool]; if (s) step(s, "active"); }
 
   // ---------- behind the scenes ----------
@@ -210,22 +217,34 @@
   }
   function understood(label) { var li = $('.dm-step[data-step="understood"]', ui.steps); if (li && li.classList.contains("is-done")) return; step("understood", "done", label); }
 
+  // What the tools did, in one line each, sent back with the next turn so the agent remembers it.
+  function logDone(s) {
+    var b = s.booking || {}, n = s.note || {};
+    var t = s.step === "schedule" ? "Checked the schedule. Offered: " + (s.offered || s.slots.filter(function (x) { return x.status === "offered"; }).map(function (x) { return s.day + " at " + x.time; })).join("; ")
+      : s.step === "booked" ? "BOOKED: " + [b.service, b.slot, b.customer_name, b.vehicle].filter(Boolean).join(", ")
+      : s.step === "text" ? "Confirmation text sent"
+      : s.step === "advisor" ? "Note left for the " + (SHOP ? "shop" : "advisor") + ": " + (n.summary || "")
+      : s.step === "recall" || s.step === "status" ? "Looked up: " + s.title
+      : s.step === "transfer" ? "Handoff: " + s.title : "";
+    if (t && call) call.done.push(t);
+  }
   function onStep(s) {
     var c;
+    logDone(s);
     if (s.step === "schedule") {
-      understood("Wants to book service");
-      step("schedule", "done", s.day + ": " + s.slots.filter(function (x) { return x.status === "offered"; }).length + " openings offered");
-      c = card("Service schedule", s.day);
+      understood(SHOP ? "Wants to book a visit" : "Wants to book service");
+      step("schedule", "done", s.offered ? "Offered " + s.offered.join(" or ") : s.day + ": " + s.slots.filter(function (x) { return x.status === "offered"; }).length + " openings offered");
+      c = card(SHOP ? "Open times" : "Service schedule", s.day);
       var row = el("div", "dm-slots");
       s.slots.forEach(function (x) { var p = el("span", "dm-slot" + (x.status === "booked" ? " is-booked" : x.status === "offered" ? " is-offered" : "")); p.textContent = x.time; p.setAttribute("data-time", x.time); row.appendChild(p); });
       c.appendChild(row); addCard(c); lastSlots = row;
     } else if (s.step === "booked") {
       var b = s.booking || {};
-      understood("Wants to book service");
+      understood(SHOP ? "Wants to book a visit" : "Wants to book service");
       step("booked", "done", (b.slot || "") + " · " + (b.service || ""));
       if (lastSlots) $$(".dm-slot", lastSlots).forEach(function (p) { if (b.slot && b.slot.indexOf(p.getAttribute("data-time")) >= 0) { p.className = "dm-slot is-picked"; } });
-      c = card("Appointment booked", "Confirmation " + (b.confirmation || ""), true);
-      c.appendChild(rows([["Customer", b.customer_name], ["Vehicle", b.vehicle], ["Service", b.service], ["When", b.slot], ["Transport", b.transport || "waiting"], ["Advisor", b.advisor && (b.advisor + " · " + (b.bay || ""))]]));
+      c = SHOP ? card("Visit booked", "Shop calendar", true) : card("Appointment booked", "Confirmation " + (b.confirmation || ""), true);
+      c.appendChild(rows(SHOP ? [["Customer", b.customer_name], ["Vehicle", b.vehicle], ["Job", b.service], ["When", b.slot], ["Bay", b.bay && (b.bay + " · " + b.length)], ["Price", b.price], ["Notes", b.notes]] : [["Customer", b.customer_name], ["Vehicle", b.vehicle], ["Service", b.service], ["When", b.slot], ["Transport", b.transport || "waiting"], ["Advisor", b.advisor && (b.advisor + " · " + (b.bay || ""))]]));
       addCard(c); call && call.bookings.push(b);
     } else if (s.step === "text") {
       step("text", "done", "To " + s.to + (s.real ? "" : " (simulated in this demo)"));
@@ -234,7 +253,9 @@
     } else if (s.step === "advisor") {
       var n = s.note || {};
       step("advisor", "done", n.summary ? n.summary.slice(0, 90) : "Note added");
-      c = card("Advisor queue", n.priority === "high" ? "High priority" : "New note");
+      if (SHOP) understood(n.kind === "quote" ? "Wants a quote" : n.kind === "unsafe" ? "Car may be unsafe" : "Needs the shop");
+      if (SHOP && call) call.needs.push(n);
+      c = SHOP ? card(n.kind === "unsafe" ? "Alert sent to the shop" : "Note for the shop", { quote: "Quote request", callback: "Call back", unsafe: "Sent right away", message: "Message" }[n.kind] || "Note") : card("Advisor queue", n.priority === "high" ? "High priority" : "New note");
       var p = el("p"); p.textContent = n.summary || ""; c.appendChild(p); addCard(c);
     } else if (s.step === "kb") {
       understood("Question: " + (s.topic || "store info"));
@@ -252,20 +273,30 @@
       addCard(c);
     } else if (s.step === "transfer") {
       understood("Needs a person");
-      c = card("Handed to an advisor", "Warm transfer");
-      var tp = el("p"); tp.textContent = (s.reason || "") + ". In a real store, the call would ring through to an advisor with this note."; c.appendChild(tp); addCard(c);
+      if (SHOP && call && s.open) call.needs.push({ kind: "callback", summary: s.reason || "Asked for a person" });
+      c = card(SHOP ? s.title : "Handed to an advisor", SHOP ? "Handoff" : "Warm transfer");
+      var tp = el("p"); tp.textContent = String(s.reason || "Asked for a person").replace(/\.+$/, "") + (SHOP ? (s.open ? ". On a real shop's line, this would ring the shop." : ". The shop is closed, so Ify takes a message.") : ". In a real store, the call would ring through to an advisor with this note."); c.appendChild(tp); addCard(c);
     } else if (s.step === "summary") {
       step("summary", "done", "Outcome: " + (s.outcome || "logged"));
       if (call) { call.summary = s; call.wantsEnd = true; }
       c = el("div", "dm-card is-dark");
-      var h = el("div", "dm-card-h"); h.innerHTML = "<span style='color:#9E9EA3'>Call log</span>"; var tag = el("span", "dm-tag is-blue"); tag.textContent = cap(s.outcome || "logged"); h.appendChild(tag); c.appendChild(h);
-      var h4 = el("h3"); h4.textContent = "Call summary"; c.appendChild(h4);
+      var h = el("div", "dm-card-h"); h.innerHTML = SHOP ? "<span style='color:#9E9EA3'>To the owner, end of day</span>" : "<span style='color:#9E9EA3'>Call log</span>"; var tag = el("span", "dm-tag is-blue"); tag.textContent = cap(s.outcome || "logged"); h.appendChild(tag); c.appendChild(h);
+      var h4 = el("h3"); h4.textContent = SHOP ? "Owner summary" : "Call summary"; c.appendChild(h4);
       var sp = el("p"); sp.textContent = s.summary || ""; c.appendChild(sp);
+      if (SHOP && call) {
+        ownerList(c, "Needs you", call.needs.map(function (n) { return n.summary; }));
+        ownerList(c, "Booked", call.bookings.map(function (b) { return b.slot + ": " + b.customer_name + ", " + b.vehicle + ", " + b.service.toLowerCase(); }));
+      }
       if (s.follow_up) { var fp = el("p"); fp.textContent = "Follow-up: " + s.follow_up; c.appendChild(fp); }
       addCard(c);
       var f = ui.form && ui.form.querySelector("[name=notes]");
       if (f && !f.value) f.placeholder = "Anything we should know?";
     }
+  }
+  function ownerList(c, title, items) {
+    if (!items.length) return;
+    var b = el("b"); b.textContent = title; b.style.cssText = "font-size:13px;font-weight:600;margin-top:4px"; c.appendChild(b);
+    items.forEach(function (x) { var p = el("p"); p.textContent = x; c.appendChild(p); });
   }
   var lastSlots = null;
   function card(title, meta, check) {
@@ -289,7 +320,7 @@
   function line(who, text) {
     if (ui.intro && ui.intro.parentNode) ui.intro.remove();
     var d = el("div", "dm-line " + (who === "agent" ? "dm-agent" : "dm-caller"));
-    var s = el("small"); s.textContent = who === "agent" ? "AI service desk" : "You (customer)";
+    var s = el("small"); s.textContent = who === "agent" ? (SHOP ? "Ify" : "AI service desk") : "You (customer)";
     var t = el("span"); t.textContent = text;
     d.appendChild(s); d.appendChild(t); ui.log.appendChild(d); scrollLog();
     return d;
@@ -316,20 +347,50 @@
     vs.sort(function (a, b) { return score(b) - score(a); });
     return vs[0] || null;
   }
-  function unlockSpeech() { if (synth) { try { synth.cancel(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} } }
-  function speak(text, isWhole) {
-    if (!synth || !text) { return; }
-    var u = new SpeechSynthesisUtterance(text.replace(/\bHL-(\d)/g, "H L $1").replace(/AIfy/g, "A.I.-fy").replace(/\bIfy\b/g, "Eye-fee"));
+  // Natural voice (same as the Try page): lines are voiced by /api/tts and played in order through Web Audio.
+  // If the voice service isn't available, it falls back to the browser's built-in voice.
+  var ac = null, ttsOff = false, playChain = Promise.resolve(), playing = null, speechGen = 0;
+  function unlockSpeech() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    try { if (!ac && AC) ac = new AC(); if (ac && ac.state === "suspended") ac.resume(); if (ac) { var b = ac.createBuffer(1, 1, 22050), src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(0); } } catch (e) { ac = null; }
+    if (!ac) ttsOff = true;
+    if (synth) { try { synth.cancel(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
+  }
+  function synthSpeak(text, done) {
+    if (!synth) { setTimeout(done, 300); return; }
+    var u = new SpeechSynthesisUtterance(String(text).replace(/\bHL-(\d)/g, "H L $1").replace(/AIfy/g, "A.I.-fy").replace(/\bIfy\b/g, "Eye-fee"));
     var v = pickVoice(); if (v) u.voice = v; u.rate = 1.04; u.pitch = 1;
-    speakQueue++; callEl.classList.remove("dm-listening");
-    // Some browsers never fire onend; never let the call stall waiting for it.
-    speechDeadline = Math.max(speechDeadline, Date.now()) + 900 + text.length * 80;
-    u.onend = u.onerror = function () { speakQueue = Math.max(0, speakQueue - 1); if (!speakQueue) drain(); };
+    var fired = false; var fin = function () { if (!fired) { fired = true; done(); } };
+    u.onend = u.onerror = fin; setTimeout(fin, 1500 + text.length * 90);
     synth.speak(u);
   }
-  function stopSpeaking() { if (synth) { try { synth.cancel(); } catch (e) {} } speakQueue = 0; drain(); }
+  function fetchVoice(text) {
+    return fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: text }) })
+      .then(function (r) { if (!r.ok) throw new Error("tts_" + r.status); return r.arrayBuffer(); })
+      .then(function (buf) { return new Promise(function (res, rej) { var p = ac.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); });
+  }
+  function speak(text, isWhole) {
+    if (!text) return;
+    speakQueue++; callEl.classList.remove("dm-listening");
+    // Never let the call stall waiting for audio.
+    speechDeadline = Math.max(speechDeadline, Date.now()) + 5000 + text.length * 90;
+    var gen = speechGen;
+    var audio = ttsOff ? null : fetchVoice(text).catch(function () { ttsOff = true; return null; });
+    playChain = playChain.then(function () {
+      if (gen !== speechGen) return;
+      return Promise.resolve(audio).then(function (buf) {
+        if (gen !== speechGen) return;
+        if (!buf) return new Promise(function (res) { synthSpeak(text, res); });
+        return new Promise(function (res) {
+          try { var src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); playing = src; src.onended = function () { playing = null; res(); }; src.start(0); setTimeout(res, buf.duration * 1000 + 800); }
+          catch (e) { synthSpeak(text, res); }
+        });
+      });
+    }).then(function () { speakQueue = Math.max(0, speakQueue - 1); if (!speakQueue) drain(); });
+  }
+  function stopSpeaking() { speechGen++; try { if (playing) playing.stop(); } catch (e) {} playing = null; playChain = Promise.resolve(); if (synth) { try { synth.cancel(); } catch (e) {} } speakQueue = 0; drain(); }
   function afterSpeech(fn) {
-    if (!synth || (!speakQueue && !synth.speaking && !synth.pending)) { setTimeout(fn, 250); return; }
+    if (!speakQueue && !(synth && (synth.speaking || synth.pending))) { setTimeout(fn, 250); return; }
     speechWaiters.push(fn);
     clearTimeout(deadlineTimer);
     deadlineTimer = setTimeout(function () { if (speechWaiters.length) { speakQueue = 0; drain(); } }, Math.max(0, speechDeadline - Date.now()) + 300);
@@ -383,16 +444,16 @@
     e.preventDefault();
     var fd = new FormData(ui.form), data = {};
     fd.forEach(function (v, k) { data[k] = v; });
-    data.source = "Live demo page"; data.page = "demo";
+    data.source = SHOP ? "Tire shop demo page" : "Live demo page"; data.page = SHOP ? "tire-shop-demo" : "demo"; if (SHOP) data.interest = "AI phone answering for an auto or tire shop";
     if (call && call.summary) data.demo_summary = (call.summary.summary || "") + (call.bookings.length ? " | Booked: " + call.bookings.map(function (b) { return b.service + " " + b.slot; }).join(", ") : "");
-    var btn = ui.form.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+    var btn = ui.form.querySelector("[type=submit]"); var btnLabel = btn.textContent; btn.disabled = true; btn.textContent = "Sending…";
     fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.j && x.j.error || "error");
         ui.form.innerHTML = '<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px;padding:12px 0"><span style="width:44px;height:44px;border-radius:99px;background:#1F5BFF;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><h3 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Thanks, we\'ll be in touch.</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#5C5C5C">We reply within one business day to set up your 15-minute call.</p></div>';
       })
-      .catch(function (err) { btn.disabled = false; btn.textContent = "Book my call"; ui.formMsg.textContent = String(err.message) === "error" ? "Couldn't send just now. Please email info@aify.solutions." : err.message; ui.formMsg.style.color = "#0A0A0A"; });
+      .catch(function (err) { btn.disabled = false; btn.textContent = btnLabel; ui.formMsg.textContent = String(err.message) === "error" ? "Couldn't send just now. Please email info@aify.solutions." : err.message; ui.formMsg.style.color = "#0A0A0A"; });
   });
 
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }

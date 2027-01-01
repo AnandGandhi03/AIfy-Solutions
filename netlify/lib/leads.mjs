@@ -46,7 +46,7 @@ async function fileFormEntry(record) {
   const base = (process.env.PUBLIC_BASE_URL || process.env.URL || "").replace(/\/$/, "");
   if (!base) throw new Error("no site URL for form entry");
   const kinds = { "chat-lead": "Ify website chat", "demo-request": "Dealership demo form", callme: "Call-me request", "visibility-check": "AI visibility check", "demo-call": "Demo line call", "sales-call": "AI sales call" };
-  const body = new URLSearchParams({ "form-name": "ify-lead", type: kinds[record.kind] || record.kind || "lead" });
+  const body = new URLSearchParams({ "form-name": "ify-lead", type: record.page === "tire-shop-demo" ? "Tire shop demo form" : kinds[record.kind] || record.kind || "lead" });
   for (const k of FORM_FIELDS) if (record[k]) body.set(k, String(record[k]));
   const rest = Object.entries(record).filter(([k]) => !FORM_FIELDS.includes(k) && k !== "kind");
   body.set("details", rest.map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join("\n").slice(0, 6000));

@@ -61,7 +61,7 @@ The setups that work best don't replace the front desk; they protect it:
 - Where are recordings and transcripts stored, and who can see them?
 - Will I see every call and its outcome?
 
-If you'd like to hear one handle a real call, [try our live demo](/demo). It's set up as a car dealership's service desk, but the same pattern works for clinics, trades and other appointment-based businesses.
+If you'd like to hear one handle a real call, [try our live demo](/tire-shop-demo). It's set up as a tire shop's phone, but the same pattern works for clinics, trades and other appointment-based businesses.
 
 ## Frequently asked questions
 
