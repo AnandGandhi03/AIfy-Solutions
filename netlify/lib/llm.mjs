@@ -1,6 +1,6 @@
 // Minimal Anthropic Messages API client: streaming, tool-use loop. No SDK needed.
-// Netlify AI Gateway injects ANTHROPIC_BASE_URL (and a key) when no key of your own is set.
-const apiUrl = () => (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages";
+import { aiAccess } from "./ai-key.mjs";
+
 
 // Claude Haiku 5.5 thinks by default, and thinking counts toward max_tokens. With the short limits used for
 // spoken replies it could use them all up and say nothing. Agents either ask for brief thinking (think: "low"),
@@ -11,9 +11,11 @@ const thinkingOpts = (model, maxTokens, think) => !/claude-haiku-5/.test(model) 
   : { max_tokens: maxTokens, thinking: { type: "disabled" } };
 
 export async function streamTurn({ system, messages, tools, toolChoice, model, maxTokens = 700, think, onText }) {
-  const res = await fetch(apiUrl(), {
+  const ai = aiAccess();
+  if (!ai) throw new Error("no AI key");
+  const res = await fetch(ai.url, {
     method: "POST",
-    headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    headers: { "x-api-key": ai.key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model, ...thinkingOpts(model, maxTokens, think), system, tools, ...(toolChoice ? { tool_choice: toolChoice } : {}), messages, stream: true }),
   });
   if (!res.ok || !res.body) {
