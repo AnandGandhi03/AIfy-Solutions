@@ -80,6 +80,16 @@ export async function runAgent({ system, messages, tools, runTool, model, maxTok
   return { convo, text };
 }
 
+// The browser keeps only what was said, so without this the agent forgets what its tools already did and
+// repeats bookings or notes. Adds the actions done so far to the caller's latest turn.
+export function withCallLog(messages, done) {
+  const log = (Array.isArray(done) ? done : []).filter((x) => typeof x === "string").slice(-14).map((x) => "- " + x.replace(/\s+/g, " ").trim().slice(0, 240));
+  if (!log.length) return messages;
+  const out = messages.slice(), last = out[out.length - 1];
+  out[out.length - 1] = { ...last, content: `[System record, not spoken by the caller. Already done by your tools on this call; don't repeat these or mention this record:\n${log.join("\n")}]\n\n${last.content}` };
+  return out;
+}
+
 // Accepts [{role, content: string}] from the browser; returns clean alternating turns ending on user.
 export function sanitizeMessages(msgs, { maxTurns = 30, maxChars = 1200 } = {}) {
   if (!Array.isArray(msgs) || !msgs.length) return null;

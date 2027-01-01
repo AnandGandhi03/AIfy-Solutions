@@ -3,7 +3,7 @@
 // POST /api/shop-demo { messages } -> SSE: text deltas, tool status, workflow steps
 import { SHOP_PROMPT, SHOP_GREETING } from "../../lib/shop/prompt.mjs";
 import { SHOP_TOOLS, makeShopTools } from "../../lib/shop/tools.mjs";
-import { runAgent, sanitizeMessages } from "../../lib/llm.mjs";
+import { runAgent, sanitizeMessages, withCallLog } from "../../lib/llm.mjs";
 import { guard, json, corsHeaders, sseResponse, dailyLimit } from "../../lib/http.mjs";
 
 export const config = { path: "/api/shop-demo" };
@@ -24,7 +24,7 @@ export default async (req) => {
   return sseResponse(origin, async (send) => {
     await runAgent({
       system: SHOP_PROMPT({ now: new Date() }),
-      messages, tools: SHOP_TOOLS, runTool: makeShopTools(),
+      messages: withCallLog(messages, body.done), tools: SHOP_TOOLS, runTool: makeShopTools(),
       model: process.env.DEMO_MODEL || "claude-haiku-5-5",
       maxTokens: 400, maxRounds: 6,
       onText: (delta) => send({ type: "text", delta }),

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JOBS, daySlots, findSlots, checkSlot } from "./schedule.mjs";
 import { makeShopTools } from "./tools.mjs";
+import { withCallLog } from "../llm.mjs";
 
 const at = (iso) => new Date(iso);              // Vancouver is UTC-8 in January
 const MON_9AM = at("2027-01-11T17:00:00Z");
@@ -61,4 +62,11 @@ test("new tires never get a price, and after-hours transfers become messages", a
   assert.doesNotMatch((await makeShopTools()("lookup_shop_info", { topic: "new tires price" })).data.answer, /\$\d/);
   assert.equal((await makeShopTools({ now: () => at("2027-01-12T04:00:00Z") })("transfer_to_person", { reason: "x" })).data.transferring, false);
   assert.equal((await makeShopTools({ now: () => MON_9AM })("transfer_to_person", { reason: "x" })).data.transferring, true);
+});
+test("the call log reaches the agent on the caller's latest turn only", () => {
+  const m = [{ role: "user", content: "a" }, { role: "assistant", content: "b" }, { role: "user", content: "bye" }];
+  const out = withCallLog(m, ["BOOKED: x", 5, null]);
+  assert.match(out[2].content, /- BOOKED: x\n?\]/); assert.ok(out[2].content.endsWith("bye"));
+  assert.equal(out[0].content, "a"); assert.equal(m[2].content, "bye");
+  assert.equal(withCallLog(m, undefined), m); assert.equal(withCallLog(m, "junk"), m);
 });

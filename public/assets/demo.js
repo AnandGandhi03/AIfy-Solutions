@@ -62,7 +62,7 @@
     if (call && !call.ended) return;
     unlockSpeech();
     resetViews();
-    call = { messages: [{ role: "assistant", content: GREETING }], startedAt: 0, busy: false, ended: false, summary: null, bookings: [], needs: [], firstUser: "" };
+    call = { messages: [{ role: "assistant", content: GREETING }], startedAt: 0, busy: false, ended: false, summary: null, bookings: [], needs: [], done: [], firstUser: "" };
     setStatus("Ringing…", "#9E9EA3");
     ui.start.hidden = true; ui.end.hidden = false; ui.talk.hidden = !SR;
     callEl.classList.remove("dm-idle");
@@ -119,7 +119,7 @@
     var agentLine = null, said = "", spokenUpTo = 0, failed = false;
     var thinking = line("agent", "…"); thinking.classList.add("dm-interim");
 
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: call.messages }) })
+    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: call.messages, done: call.done }) })
       .then(function (res) {
         if (!res.ok || !res.body) throw new Error(res.status === 503 ? "not_configured" : res.status === 429 ? "rate_limited" : "http_" + res.status);
         var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -217,8 +217,20 @@
   }
   function understood(label) { var li = $('.dm-step[data-step="understood"]', ui.steps); if (li && li.classList.contains("is-done")) return; step("understood", "done", label); }
 
+  // What the tools did, in one line each, sent back with the next turn so the agent remembers it.
+  function logDone(s) {
+    var b = s.booking || {}, n = s.note || {};
+    var t = s.step === "schedule" ? "Checked the schedule. Offered: " + (s.offered || s.slots.filter(function (x) { return x.status === "offered"; }).map(function (x) { return s.day + " at " + x.time; })).join("; ")
+      : s.step === "booked" ? "BOOKED: " + [b.service, b.slot, b.customer_name, b.vehicle].filter(Boolean).join(", ")
+      : s.step === "text" ? "Confirmation text sent"
+      : s.step === "advisor" ? "Note left for the " + (SHOP ? "shop" : "advisor") + ": " + (n.summary || "")
+      : s.step === "recall" || s.step === "status" ? s.title
+      : s.step === "transfer" ? s.title : "";
+    if (t && call) call.done.push(t);
+  }
   function onStep(s) {
     var c;
+    logDone(s);
     if (s.step === "schedule") {
       understood(SHOP ? "Wants to book a visit" : "Wants to book service");
       step("schedule", "done", s.offered ? "Offered " + s.offered.join(" or ") : s.day + ": " + s.slots.filter(function (x) { return x.status === "offered"; }).length + " openings offered");
