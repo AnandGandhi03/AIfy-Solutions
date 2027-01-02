@@ -51,7 +51,7 @@
   function post(body) {
     return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error === "not_configured" ? "The checker isn't switched on yet. Email info@aify.solutions and we'll run one for you." : (j.error || "Something went wrong. Please try again."));
+        if (!r.ok) throw new Error(j.error === "not_configured" ? "The checker isn't available right now. Please try again in a few minutes, or email info@aify.solutions and we'll run one for you." : (j.error || "Something went wrong. Please try again."));
         return j;
       }); });
   }

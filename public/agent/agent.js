@@ -241,7 +241,7 @@
       .catch(function (err) {
         endBot();
         push({ t: "err", text: String(err.message) === "not_configured"
-          ? "The live agent isn't switched on yet. You can reach the team at info@aify.solutions."
+          ? "I can't answer right now. Please try again in a few minutes, or reach the team at info@aify.solutions."
           : String(err.message) === "rate_limited" ? "We've hit today's chat limit for your connection. Please email info@aify.solutions and a person will reply."
           : "I couldn't connect just now. Please try again, or email info@aify.solutions." });
       })

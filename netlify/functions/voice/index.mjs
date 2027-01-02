@@ -4,6 +4,7 @@
 // Env: ANTHROPIC_API_KEY, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN (also verifies Twilio's signature),
 //      optional TWILIO_VOICE (default Polly.Joanna-Neural), VOICE_MODEL (default claude-haiku-5-5), PUBLIC_BASE_URL,
 //      TRANSFER_TO_NUMBER (your cell, e.g. +16045551234: callers who ask for a person are put through to it).
+import { aiAccess } from "../../lib/ai-key.mjs";
 import crypto from "node:crypto";
 import { DEMO_PROMPT, DEMO_GREETING } from "../../lib/dealer/prompt.mjs";
 import { DEMO_TOOLS, makeDemoTools } from "../../lib/dealer/tools.mjs";
@@ -76,7 +77,7 @@ export default async (req) => {
 
   let st = await calls.getJSON(sid);
   if (!st) {
-    if (!process.env.ANTHROPIC_API_KEY) return twiml(say("Sorry, this demo line isn't switched on yet. Please visit aify dot solutions.") + "<Hangup/>");
+    if (!aiAccess()) return twiml(say("Sorry, this demo line isn't switched on yet. Please visit aify dot solutions.") + "<Hangup/>");
     st = { from: params.From || "", startedAt: new Date().toISOString(), convo: [{ role: "user", content: "(The call connects.)" }, { role: "assistant", content: DEMO_GREETING.phone }], transcript: [{ who: "agent", text: DEMO_GREETING.phone }], bookings: [], silence: 0, turns: 0 };
     await calls.setJSON(sid, st);
     return twiml(gather(say(DEMO_GREETING.phone)));

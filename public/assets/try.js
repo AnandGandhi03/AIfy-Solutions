@@ -105,10 +105,10 @@
     line("caller", text);
     call.messages.push({ role: "user", content: text });
     call.busy = true; setStatus("Thinking…", "#1F5BFF");
-    var agentLine = null, said = "", spokenUpTo = 0;
+    var turn = null, agentLine = null, said = "", spokenUpTo = 0;
     var thinking = line("agent", "…"); thinking.classList.add("dm-interim");
 
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "talk", id: BIZ_ID, messages: call.messages }) })
+    post({ action: "talk", id: BIZ_ID, messages: call.messages })
       .then(function (res) {
         if (!res.ok || !res.body) throw new Error(res.status === 503 ? "not_configured" : res.status === 429 ? "rate_limited" : res.status === 404 ? "expired" : "http_" + res.status);
         var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -130,7 +130,7 @@
       })
       .catch(function (err) {
         var msg = String(err.message) === "not_configured"
-          ? "The live demo isn't switched on yet. Email info@aify.solutions and we'll show you on a call."
+          ? "The demo isn't available right now. Please try again in a few minutes, or email info@aify.solutions and we'll show you on a call."
           : String(err.message) === "rate_limited" ? "You've reached today's demo limit. Book a call and we'll walk you through it live."
           : String(err.message) === "expired" ? "This demo has expired. Paste your website again to rebuild it."
           : "Sorry, the line dropped for a moment. Please try that again.";
@@ -140,7 +140,8 @@
       .then(function () {
         if (thinking.parentNode) thinking.remove();
         flushSpeech(true);
-        if (said.trim()) call.messages.push({ role: "assistant", content: said.trim() });
+        if (turn && turn.length) call.messages = call.messages.concat(turn); // what was said and what the tools did
+        else if (said.trim()) call.messages.push({ role: "assistant", content: said.trim() });
         else call.messages.pop(); // nothing came back: let them try again
         call.busy = false;
         if (call.ended) return;
@@ -164,6 +165,8 @@
         markActive(ev.name);
       } else if (ev.type === "step") {
         onStep(ev);
+      } else if (ev.type === "turn") {
+        turn = ev.messages;
       } else if (ev.type === "error") {
         if (thinking.parentNode) thinking.remove();
         line("agent", ev.message);
@@ -445,7 +448,7 @@
     if (call && !call.ended) endCall("");
     setBusy(true); L.msg.innerHTML = MSG_DEFAULT; L.msg.style.color = "#5C5C5C"; stage("reading");
     var got = false;
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "learn", url: v }) })
+    post({ action: "learn", url: v })
       .then(function (res) {
         if (!res.ok || !res.body) throw new Error(res.status === 503 ? "not_configured" : res.status === 429 ? "rate_limited" : "http_" + res.status);
         var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
@@ -471,7 +474,7 @@
       .catch(function (err) {
         got = true;
         failMsg(String(err.message) === "rate_limited" ? "You've tried a few websites today. Book a call and we'll set up a full demo for you."
-          : String(err.message) === "not_configured" ? "The live demo isn't switched on yet. Email info@aify.solutions and we'll show you on a call."
+          : String(err.message) === "not_configured" ? "The demo isn't available right now. Please try again in a few minutes, or email info@aify.solutions and we'll show you on a call."
           : "Something went wrong reading that site. Please try again.");
       })
       .then(function () { if (!got) failMsg("Something went wrong reading that site. Please try again."); });
@@ -508,6 +511,15 @@
   // Reopen a demo from its link (/try?d=...)
   var qd = (location.search.match(/[?&]d=([a-f0-9]{16})/) || [])[1];
   if (qd) fetch(ENDPOINT + "?id=" + qd).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.profile) { L.url.value = j.url || ""; showProfile({ id: j.id, profile: j.profile, greeting: j.greeting }); } }).catch(function () {});
+
+  // Right after an update some servers answer 503 for a moment, before doing any work. Ask again quietly.
+  function post(body, tries) {
+    tries = tries || 0;
+    return fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(function (res) {
+      if (res.status !== 503 || tries >= 4) return res;
+      return new Promise(function (ok) { setTimeout(ok, 400 * (tries + 1)); }).then(function () { return post(body, tries + 1); });
+    });
+  }
 
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }

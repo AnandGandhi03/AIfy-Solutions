@@ -3,6 +3,7 @@
 // never a number on AIfy's do-not-call list. Every consent is recorded in Netlify Blobs ("consents").
 // Env: ANTHROPIC_API_KEY, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, SALES_FROM_NUMBER (or DEMO_PHONE_NUMBER),
 //      optional CALLME_DAILY_CAP (default 60 calls a day in total), BOOKING_URL, PUBLIC_BASE_URL.
+import { aiAccess } from "../../lib/ai-key.mjs";
 import crypto from "node:crypto";
 import { guard, json, corsHeaders, dailyLimit } from "../../lib/http.mjs";
 import { store } from "../../lib/store.mjs";
@@ -27,7 +28,7 @@ export default async (req) => {
   const origin = req.headers.get("origin") || "";
   const cors = corsHeaders(origin);
   if (req.method === "GET") {
-    const on = !!(process.env.ANTHROPIC_API_KEY && process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && (process.env.SALES_FROM_NUMBER || process.env.DEMO_PHONE_NUMBER));
+    const on = !!(aiAccess() && process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && (process.env.SALES_FROM_NUMBER || process.env.DEMO_PHONE_NUMBER));
     return json({ enabled: on, consent_text: CONSENT_TEXT }, 200, { ...cors, "cache-control": "public, max-age=300" });
   }
   const early = guard(req); if (early) return early;

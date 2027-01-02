@@ -6,7 +6,7 @@ import { readSite } from "../../lib/trybiz/site.mjs";
 import { buildProfile } from "../../lib/trybiz/profile.mjs";
 import { tryPrompt, greeting } from "../../lib/trybiz/prompt.mjs";
 import { TRY_TOOLS, makeTryTools } from "../../lib/trybiz/tools.mjs";
-import { runAgent, sanitizeMessages } from "../../lib/llm.mjs";
+import { readWebCall, runWebCall } from "../../lib/llm.mjs";
 import { guard, json, corsHeaders, sseResponse, dailyLimit } from "../../lib/http.mjs";
 import { store } from "../../lib/store.mjs";
 
@@ -74,20 +74,13 @@ export default async (req) => {
     const id = String(body.id || "");
     const rec = /^[a-f0-9]{16}$/.test(id) ? await s.getJSON(`p-${id}`) : null;
     if (!rec) return json({ error: "not_found" }, 404, cors);
-    const raw = Array.isArray(body.messages) ? body.messages.slice(-40) : [];
-    if (raw.length && raw[0] && raw[0].role === "assistant") raw.unshift({ role: "user", content: "(The call connects.)" });
-    const messages = sanitizeMessages(raw, { maxTurns: 41, maxChars: 600 });
+    const messages = readWebCall(body, TRY_TOOLS);
     if (!messages) return json({ error: "bad_messages" }, 400, cors);
     const limited = await dailyLimit(req, "try-talk", Number(process.env.TRY_TALK_DAILY_LIMIT || 120), cors); if (limited) return limited;
-    return sseResponse(origin, async (send) => {
-      await runAgent({
-        system: tryPrompt(rec.profile, new Date()), messages, tools: TRY_TOOLS, runTool: makeTryTools(rec.profile),
-        model: process.env.TRY_MODEL || process.env.DEMO_MODEL || "claude-haiku-5-5", maxTokens: 400, maxRounds: 6,
-        onText: (delta) => send({ type: "text", delta }),
-        onTool: (name) => send({ type: "tool", name }),
-        onToolResult: (name, input, out) => { if (out && out.step) send({ type: "step", ...out.step }); },
-      });
-    });
+    return sseResponse(origin, (send) => runWebCall({
+      system: tryPrompt(rec.profile, new Date()), messages, tools: TRY_TOOLS, runTool: makeTryTools(rec.profile),
+      model: process.env.TRY_MODEL || process.env.DEMO_MODEL || "claude-haiku-5-5", send,
+    }));
   }
   return json({ error: "bad_action" }, 400, cors);
 };

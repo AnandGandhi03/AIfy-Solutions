@@ -1,12 +1,14 @@
 // Free AI visibility check: generate realistic customer questions, ask AI assistants that search the live web,
 // and record whether the business is named, who else is named, and which sources were used.
-// Netlify AI Gateway injects ANTHROPIC_BASE_URL (and a key) when no key of your own is set.
-const apiUrl = () => (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages";
+import { aiAccess } from "./ai-key.mjs";
+
 
 async function claude(body) {
-  const res = await fetch(apiUrl(), {
+  const ai = aiAccess();
+  if (!ai) throw new Error("no AI key");
+  const res = await fetch(ai.url, {
     method: "POST",
-    headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    headers: { "x-api-key": ai.key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`anthropic ${res.status}: ${(await res.text().catch(() => "")).slice(0, 300)}`);

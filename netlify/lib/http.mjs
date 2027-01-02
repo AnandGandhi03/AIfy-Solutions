@@ -1,5 +1,6 @@
 // CORS, JSON and server-sent-event helpers shared by the functions.
 import { store } from "./store.mjs";
+import { aiAccess } from "./ai-key.mjs";
 
 // Simple per-IP daily cap to protect API spend. Returns a Response when over the limit, else null.
 export async function dailyLimit(req, name, limit, headers = {}) {
@@ -35,7 +36,7 @@ export function guard(req, { needsKey = true } = {}) {
   const cors = corsHeaders(origin);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (!originAllowed(origin)) return json({ error: "origin_not_allowed" }, 403, cors);
-  if (needsKey && !process.env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, cors);
+  if (needsKey && !aiAccess()) return json({ error: "not_configured" }, 503, cors);
   return null;
 }
 export function sseResponse(origin, run) {
